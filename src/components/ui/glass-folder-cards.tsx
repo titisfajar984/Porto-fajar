@@ -554,7 +554,17 @@ export default function GlassFolder({
   const [entered, setEntered] = React.useState(!appear)
 
   const k = width / W
-  const density = Math.min(1.5, Math.max(1, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1)) * k
+  const density = k
+
+  React.useEffect(() => {
+    if (typeof document === "undefined") return
+    if (!document.getElementById("gf-shared-styles")) {
+      const styleEl = document.createElement("style")
+      styleEl.id = "gf-shared-styles"
+      styleEl.textContent = GF_CSS
+      document.head.appendChild(styleEl)
+    }
+  }, [])
 
   React.useEffect(() => {
     if (!appear) return
@@ -690,7 +700,6 @@ export default function GlassFolder({
       data-place={labelPlacement}
       style={{ width, height: (H + HEADROOM) * k, ...style }}
     >
-      <style>{GF_CSS}</style>
       <div className="gf-stage" style={{ transform: "translateY(" + HEADROOM * k + "px) scale(" + k + ")" }}>
         <div className="gf-tilt">
           <div className="gf-shadow" aria-hidden="true" />
@@ -1097,8 +1106,8 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   width: 340px;
   height: 198px;
   z-index: 10;
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
   transform-origin: 50% 100%;
   transform: perspective(760px) rotateX(var(--gf-hinge));
   transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);

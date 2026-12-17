@@ -19,15 +19,15 @@ export interface TunnelItem {
 }
 
 const DEFAULT_IMAGES: TunnelItem[] = [
-  { src: "/projects/giro.jpg", title: "Pelindo Treasury", badge: "Rp 350M+ Impact" },
-  { src: "/projects/papan-pasar.jpg", title: "Papan Pasar TCN", badge: "37.37% MAPE Cut" },
-  { src: "/projects/tanicare.jpg", title: "TaniCare ML", badge: "Top Graduate" },
-  { src: "/projects/invoice.jpg", title: "Imersa Invoice", badge: "65% Fewer Steps" },
-  { src: "/projects/tracker.jpg", title: "Automation Suite", badge: "80% Manual Cut" },
-  { src: "/projects/sentiment.jpg", title: "JIP NLP Paper", badge: "90% Accuracy" },
-  { src: "/projects/audit.jpg", title: "ISO 27001 Audit", badge: "FMEA & Gap" },
-  { src: "/projects/corporate.jpg", title: "Bank Indonesia", badge: "East Java Seasonal" },
-  { src: "/projects/analytics.jpg", title: "Data & BI Craft", badge: "SQL · Python · BI" },
+  { src: "/projects/giro.webp", title: "Pelindo Treasury", badge: "Rp 350M+ Impact" },
+  { src: "/projects/papan-pasar.webp", title: "Papan Pasar TCN", badge: "37.37% MAPE Cut" },
+  { src: "/projects/tanicare.webp", title: "TaniCare ML", badge: "Top Graduate" },
+  { src: "/projects/invoice.webp", title: "Imersa Invoice", badge: "65% Fewer Steps" },
+  { src: "/projects/tracker.webp", title: "Automation Suite", badge: "80% Manual Cut" },
+  { src: "/projects/sentiment.webp", title: "JIP NLP Paper", badge: "90% Accuracy" },
+  { src: "/projects/audit.webp", title: "ISO 27001 Audit", badge: "FMEA & Gap" },
+  { src: "/projects/corporate.webp", title: "Bank Indonesia", badge: "East Java Seasonal" },
+  { src: "/projects/analytics.webp", title: "Data & BI Craft", badge: "SQL · Python · BI" },
 ];
 
 interface TunnelCardData {
@@ -206,7 +206,23 @@ export default function PerspectiveTunnelHero({
     restDelta: 0.0005,
   });
 
-  const pointer = useCameraParallax(!reduce);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const pointer = useCameraParallax(!reduce && inView);
 
   const titleScale = useTransform(smoothProgress, [0, 0.5, 1], [0.78, 1, 1.3]);
   const titleOpacity = useTransform(smoothProgress, [0, 0.12, 0.85, 1], [0.35, 1, 1, 0.15]);

@@ -1,4 +1,4 @@
-export const PROFILE = {
+﻿export const PROFILE = {
   name: "Titis Fajar Nurdiansyah",
   shortName: "Titis Fajar",
   brandName: "Fajar.",
@@ -93,10 +93,10 @@ export const SELECTED_WORKS = [
     subtitle: "PT Pelindo Terminal Petikemas",
     tags: ["Dashboard", "SAP", "Finance"],
     impact: "Rp 350M+ Interest Potential",
-    image: "/projects/giro.jpg",
+    image: "/projects/giro.webp",
     seed: 5,
     files: [
-      { name: "Giro Dashboard.pbix", meta: "25+ Accounts", image: "/projects/giro.jpg" },
+      { name: "Giro Dashboard.pbix", meta: "25+ Accounts", image: "/projects/giro.webp" },
       {
         name: "SAP Pipeline.xlsx",
         meta: "~85% Time Cut",
@@ -129,10 +129,10 @@ export const SELECTED_WORKS = [
     subtitle: "Skripsi / Temporal Convolutional Network",
     tags: ["Deep Learning", "Python", "Forecasting"],
     impact: "37.37% MAPE Reduction",
-    image: "/projects/papan-pasar.jpg",
+    image: "/projects/papan-pasar.webp",
     seed: 9,
     files: [
-      { name: "TCN Model Weights", meta: "Optuna Tuned", image: "/projects/papan-pasar.jpg" },
+      { name: "TCN Model Weights", meta: "Optuna Tuned", image: "/projects/papan-pasar.webp" },
       { name: "PIHPS 2017-2026", meta: "10 Commodities", art: "dusk" },
       { name: "Skripsi Evaluation.pdf", meta: "MAPE -37.37%" },
     ],
@@ -154,10 +154,10 @@ export const SELECTED_WORKS = [
     subtitle: "Bangkit Academy 2024 Distinction",
     tags: ["Machine Learning", "Kotlin", "Figma"],
     impact: "Top Graduate Project",
-    image: "/projects/tanicare.jpg",
+    image: "/projects/tanicare.webp",
     seed: 14,
     files: [
-      { name: "Crop Health Vision", meta: "TensorFlow", image: "/projects/tanicare.jpg" },
+      { name: "Crop Health Vision", meta: "TensorFlow", image: "/projects/tanicare.webp" },
       { name: "Android & REST API", meta: "Kotlin · Flask", art: "verdant" },
       { name: "Capstone Brief.pdf", meta: "Distinction" },
     ],
@@ -179,10 +179,10 @@ export const SELECTED_WORKS = [
     subtitle: "PT Imersa Solusi Teknologi",
     tags: ["System Analysis", "Figma", "PHP"],
     impact: "50% Faster Processing & 65% Fewer Steps",
-    image: "/projects/invoice.jpg",
+    image: "/projects/invoice.webp",
     seed: 21,
     files: [
-      { name: "Figma Prototype.fig", meta: "10+ Wireframes", image: "/projects/invoice.jpg" },
+      { name: "Figma Prototype.fig", meta: "10+ Wireframes", image: "/projects/invoice.webp" },
       { name: "Payment Dashboard", meta: "4 KPI Cards", art: "aurora" },
       { name: "BPMN & Fullstack.php", meta: "15+ Bugs Fixed" },
     ],
@@ -204,10 +204,10 @@ export const SELECTED_WORKS = [
     subtitle: "Freelance Data Integration & Automation",
     tags: ["Apps Script", "Google Sheets", "JavaScript"],
     impact: "80% Manual Recording Cut",
-    image: "/projects/tracker.jpg",
+    image: "/projects/tracker.webp",
     seed: 27,
     files: [
-      { name: "Sales & Invoice Bot", meta: "Apps Script", image: "/projects/tracker.jpg" },
+      { name: "Sales & Invoice Bot", meta: "Apps Script", image: "/projects/tracker.webp" },
       { name: "Finance Auto-PDF", meta: "Monthly Export", art: "glacier" },
       { name: "Job Pipeline Sheet", meta: "50+ Records" },
     ],
@@ -229,10 +229,10 @@ export const SELECTED_WORKS = [
     subtitle: "JIP Journal Publication",
     tags: ["NLP", "SVM", "Python"],
     impact: "90% Accuracy & 0.92 Precision",
-    image: "/projects/sentiment.jpg",
+    image: "/projects/sentiment.webp",
     seed: 33,
     files: [
-      { name: "SVM Classifier.ipynb", meta: "0.92 Precision", image: "/projects/sentiment.jpg" },
+      { name: "SVM Classifier.ipynb", meta: "0.92 Precision", image: "/projects/sentiment.webp" },
       { name: "3,992 Reviews Corpus", meta: "TF-IDF Matrix", art: "ember" },
       { name: "JIP Journal Paper.pdf", meta: "Published" },
     ],
@@ -254,10 +254,10 @@ export const SELECTED_WORKS = [
     subtitle: "ILMU E-Learning Platform",
     tags: ["IT Audit", "ISO 27001", "FMEA"],
     impact: "Gap Analysis & Risk Scoring",
-    image: "/projects/audit.jpg",
+    image: "/projects/audit.webp",
     seed: 42,
     files: [
-      { name: "Security Controls Map", meta: "ISO 27001:2022", image: "/projects/audit.jpg" },
+      { name: "Security Controls Map", meta: "ISO 27001:2022", image: "/projects/audit.webp" },
       {
         name: "FMEA Risk Matrix",
         meta: "Severity Scoring",
@@ -288,6 +288,7 @@ export const SELECTED_WORKS = [
 export const EXPERIENCES = [
   {
     id: "pelindo",
+    image: "/experience/exp-pelindo.webp",
     category: "work",
     role: "Treasury Data Analyst",
     company: "PT Pelindo Terminal Petikemas",
@@ -309,6 +310,7 @@ export const EXPERIENCES = [
   },
   {
     id: "angkasa",
+    image: "/experience/exp-angkasa.webp",
     category: "work",
     role: "Co-Founder & Chief Technology Officer (CTO)",
     company: "Angkasa Agency Group",
@@ -330,6 +332,7 @@ export const EXPERIENCES = [
   },
   {
     id: "bi-seasonal",
+    image: "/experience/exp-bi.webp",
     category: "work",
     role: "Project Seasonal (East Java Region)",
     company: "Central Bank of Indonesia (Bank Indonesia)",
@@ -351,6 +354,7 @@ export const EXPERIENCES = [
   },
   {
     id: "freelance",
+    image: "/projects/tracker.webp",
     category: "work",
     role: "Data Integration & Dashboard Developer",
     company: "Freelance",
@@ -373,6 +377,7 @@ export const EXPERIENCES = [
   },
   {
     id: "imersa",
+    image: "/projects/invoice.webp",
     category: "work",
     role: "Business Process & System Analyst",
     company: "PT Imersa Solusi Teknologi",
@@ -394,6 +399,7 @@ export const EXPERIENCES = [
   },
   {
     id: "purbaya",
+    image: "/experience/exp-academic.webp",
     category: "work",
     role: "IT Admin",
     company: "Yayasan Purbaya",
@@ -415,6 +421,7 @@ export const EXPERIENCES = [
   },
   {
     id: "lecturer-helper",
+    image: "/experience/exp-academic.webp",
     category: "work",
     role: "Lecturer Helper (Academic & IT Support)",
     company: "Project With Lecturer (UPNVJT)",
@@ -436,6 +443,7 @@ export const EXPERIENCES = [
   },
   {
     id: "genbi",
+    image: "/experience/exp-genbi.webp",
     category: "leadership",
     role: "Co-Leader / Vice Chairman",
     company: "Generasi Baru Indonesia (GenBI) UPNVJT",
@@ -457,6 +465,7 @@ export const EXPERIENCES = [
   },
   {
     id: "novoclub",
+    image: "/experience/exp-genbi.webp",
     category: "leadership",
     role: "Head of Division Program & Project (Region 6)",
     company: "Novo Club by ParagonCorp",
@@ -478,6 +487,7 @@ export const EXPERIENCES = [
   },
   {
     id: "yri",
+    image: "/experience/exp-community.webp",
     category: "leadership",
     role: "Lead Coordinator in Surabaya (East Java Staff)",
     company: "Youth Ranger Indonesia",
@@ -498,6 +508,7 @@ export const EXPERIENCES = [
   },
   {
     id: "bangkit",
+    image: "/projects/tanicare.webp",
     category: "training",
     role: "Mobile Development Cohort (Distinction Graduate)",
     company: "Bangkit Academy (Google, GoTo, Traveloka)",
@@ -519,6 +530,7 @@ export const EXPERIENCES = [
   },
   {
     id: "indorelawan",
+    image: "/experience/exp-community.webp",
     category: "volunteer",
     role: "Community Facilitator (Generasi Literasi)",
     company: "Indorelawan x Novo Club Batch 3",
@@ -540,6 +552,7 @@ export const EXPERIENCES = [
   },
   {
     id: "myskill",
+    image: "/projects/analytics.webp",
     category: "training",
     role: "Fullstack Bootcamp UI/UX Design Batch 13",
     company: "MySkill",
@@ -560,6 +573,7 @@ export const EXPERIENCES = [
   },
   {
     id: "trash-ranger",
+    image: "/experience/exp-community.webp",
     category: "volunteer",
     role: "Event and Mapping Division Staff",
     company: "Trash Ranger Indonesia",

@@ -59,7 +59,15 @@ export default function DetailModal({ item, type, onClose }) {
                       : item.category === "training"
                         ? "Program & Training"
                         : "Volunteer Experience"
-                  : "Featured Project"}
+                  : type === "education"
+                    ? "Education Background"
+                    : type === "achievements"
+                      ? "Honors & Achievements"
+                      : type === "certifications"
+                        ? "Certifications & Licenses"
+                        : type === "publication"
+                          ? "Publication & Research"
+                          : "Featured Project"}
               </span>
             </div>
 
@@ -90,12 +98,12 @@ export default function DetailModal({ item, type, onClose }) {
               {type === "experience" ? item.summary : item.description}
             </p>
 
-            {/* Project Visual Banner */}
-            {type === "project" && item.image && (
+            {/* Visual Banner */}
+            {item.image && (
               <div className="mt-5 relative aspect-[16/9] rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800">
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt={type === "experience" ? item.role : item.title}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
@@ -121,13 +129,13 @@ export default function DetailModal({ item, type, onClose }) {
               </div>
             )}
 
-            {/* Impact Banner (for Project) */}
-            {type === "project" && item.impact && (
-              <div className="mt-5 p-4 rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50/70 dark:from-orange-950/35 dark:to-neutral-900 border border-orange-200/70 dark:border-orange-900/50 flex items-center justify-between">
+            {/* Impact Banner (for Project / Education / Cards) */}
+            {type !== "experience" && item.impact && (
+              <div className="mt-5 p-4 rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50/70 dark:from-orange-950/35 dark:to-neutral-900 border border-orange-200/70 dark:border-orange-900/50 flex items-center justify-between gap-4">
                 <span className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
-                  Key Impact
+                  {type === "education" ? "Highlight" : "Key Impact"}
                 </span>
-                <span className="text-base font-bold bg-gradient-to-r from-orange-600 to-neutral-900 dark:from-orange-400 dark:to-amber-300 bg-clip-text text-transparent">
+                <span className="text-base font-bold bg-gradient-to-r from-orange-600 to-neutral-900 dark:from-orange-400 dark:to-amber-300 bg-clip-text text-transparent text-right">
                   {item.impact}
                 </span>
               </div>
@@ -152,21 +160,23 @@ export default function DetailModal({ item, type, onClose }) {
             </div>
 
             {/* Tools */}
-            <div className="mt-6 pt-5 border-t border-neutral-100 dark:border-neutral-800">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2.5">
-                Tools & Technologies
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {item.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-neutral-700"
-                  >
-                    {tool}
-                  </span>
-                ))}
+            {item.tools && item.tools.length > 0 && (
+              <div className="mt-6 pt-5 border-t border-neutral-100 dark:border-neutral-800">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-2.5">
+                  {type === "education" || type === "certifications" ? "Topics & Focus" : "Tools & Technologies"}
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {item.tools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-3 py-1.5 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-neutral-700"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </motion.div>
         </div>
       )}
