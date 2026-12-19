@@ -41,6 +41,7 @@ const LampContainer = lazy(() =>
 );
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
+const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
 import {
   PROFILE,
   SKILL_PILLS_LEFT,
@@ -142,6 +143,29 @@ export default function App() {
     ],
     []
   );
+
+  const certificationItems = useMemo(() => {
+    const covers = [
+      "/projects/audit.webp",
+      "/projects/analytics.webp",
+      "/projects/corporate.webp",
+      "/projects/giro.webp",
+      "/projects/papan-pasar.webp",
+      "/projects/tanicare.webp",
+      "/projects/sentiment.webp",
+      "/projects/tracker.webp",
+      "/projects/invoice.webp",
+    ];
+    return EDUCATION_ACHIEVEMENTS.certifications.map((cert, idx) => {
+      const parts = cert.split(" - ");
+      return {
+        image: covers[idx % covers.length],
+        title: cert,
+        issuer: parts.length > 1 ? parts[parts.length - 1] : "Verified Credential",
+        alt: cert,
+      };
+    });
+  }, []);
 
   const hallOfFameImages = useMemo(
     () => [
@@ -1206,6 +1230,48 @@ export default function App() {
                 </CardBody>
               </div>
             </CardContainer>
+          </div>
+        </div>
+
+        {/* Landscape Certifications DepthCarousel */}
+        <div className="max-w-6xl mx-auto mt-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span className="font-serif-editorial italic text-lg text-orange-600 dark:text-orange-400">
+                Verified Credentials
+              </span>
+              <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white">
+                Certifications Gallery (Landscape)
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+              Geser, drag, atau gunakan tombol panah untuk menelusuri {EDUCATION_ACHIEVEMENTS.certifications.length} sertifikat.
+            </p>
+          </div>
+          <div className="relative h-[340px] sm:h-[400px] w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
+            <Suspense
+              fallback={
+                <div className="h-full w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+              }
+            >
+              <DepthCarousel
+                items={certificationItems}
+                cardWidth={isMobile ? 280 : 440}
+                cardHeight={isMobile ? 190 : 280}
+                radius={18}
+                depth={isMobile ? 150 : 210}
+                spread={isMobile ? 55 : 95}
+                tilt={20}
+                tiltDirection="right"
+                perspective={1400}
+                visibleCards={4}
+                falloff={0.18}
+                blur={5}
+                autoplay
+                autoplayDelay={3400}
+                loop
+              />
+            </Suspense>
           </div>
         </div>
 
