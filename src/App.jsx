@@ -39,7 +39,8 @@ const BackgroundCubesGrid = lazy(() =>
 const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
-const VinylCarousel = lazy(() => import("@/components/ui/vinyl-carousel"));
+const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
+const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 import {
   PROFILE,
   SKILL_PILLS_LEFT,
@@ -58,10 +59,14 @@ export default function App() {
   const [modalType, setModalType] = useState(null); // "experience" | "project"
   const [expFilter, setExpFilter] = useState("all");
   const [folderWidth, setFolderWidth] = useState(332);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
-    const update = () => setFolderWidth(mq.matches ? 292 : 332);
+    const update = () => {
+      setIsMobile(mq.matches);
+      setFolderWidth(mq.matches ? 292 : 332);
+    };
     update();
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
@@ -138,6 +143,27 @@ export default function App() {
     []
   );
 
+  const hallOfFameImages = useMemo(
+    () => [
+      { src: "/experience/exp-pelindo.webp", alt: "PT Pelindo Terminal Petikemas - Treasury Data Analyst" },
+      { src: "/projects/giro.webp", alt: "Giro Balance & Interest Return Dashboard" },
+      { src: "/experience/exp-bi.webp", alt: "Bank Indonesia East Java - Seasonal Role" },
+      { src: "/experience/exp-genbi.webp", alt: "GenBI UPNVJT - Leadership & Scholarship Community" },
+      { src: "/projects/papan-pasar.webp", alt: "Papan Pasar - Food Price Forecasting (TCN)" },
+      { src: "/experience/exp-angkasa.webp", alt: "Angkasa Agency - Co-Founder & CTO" },
+      { src: "/projects/tanicare.webp", alt: "TaniCare - Bangkit Academy Capstone Project" },
+      { src: "/experience/exp-academic.webp", alt: "UPN Veteran Jawa Timur - Academic & Informatics" },
+      { src: "/projects/sentiment.webp", alt: "SVM Sentiment Analysis - JIP Journal Publication" },
+      { src: "/experience/exp-community.webp", alt: "Youth Ranger Indonesia & Community Volunteering" },
+      { src: "/projects/tracker.webp", alt: "Sales, Finance & Job Pipeline Trackers" },
+      { src: "/projects/invoice.webp", alt: "Automated Invoice & Billing Workflow" },
+      { src: "/projects/analytics.webp", alt: "Executive Analytics & BI Visualization" },
+      { src: "/projects/audit.webp", alt: "ISO/IEC 27001:2022 & FMEA Security Audit" },
+      { src: "/projects/corporate.webp", alt: "Corporate Strategy & Financial Analysis" },
+    ],
+    []
+  );
+
   const expCounts = useMemo(
     () => ({
       all: EXPERIENCES.length,
@@ -157,32 +183,29 @@ export default function App() {
     [expFilter]
   );
 
-  const vinylRecords = useMemo(() => {
-    const patterns = ["sun", "stripes", "grid", "waves", "sunset", "bar", "dots", "checker"];
+  const lanyardItems = useMemo(() => {
     const categoryLabel = {
-      work: "Work Experience",
-      leadership: "Leadership Experience",
-      volunteer: "Volunteer Experience",
+      work: "Work",
+      leadership: "Leadership",
+      volunteer: "Volunteer",
       training: "Training",
     };
-    return filteredExperiences.map((exp, idx) => {
-      const topMetric = exp.metrics?.[0];
-      return {
-        category: categoryLabel[exp.category] || exp.category,
-        title: exp.role,
-        artist: exp.company,
-        meta: topMetric
-          ? `${exp.period} | ${topMetric.value} ${topMetric.label}`
-          : `${exp.period} | ${exp.location}`,
-        image: exp.image,
-        pattern: patterns[idx % patterns.length],
-        letter: exp.company ? exp.company.charAt(0).toUpperCase() : "F",
-        baseColor: "#141414",
-        mainColor: "#f97316",
-        accentColor: "#262626",
-        inkColor: "#ffffff",
-      };
-    });
+    const toneMap = {
+      work: 1,
+      leadership: 3,
+      volunteer: 5,
+      training: 2,
+    };
+    return filteredExperiences.map((exp, idx) => ({
+      id: exp.id,
+      name: exp.company,
+      role: exp.role,
+      team: `${categoryLabel[exp.category] || exp.category} · ${exp.period}`,
+      image: exp.image,
+      bio: exp.summary,
+      tags: (exp.tools || []).slice(0, 3),
+      tone: toneMap[exp.category] || ((idx % 5) + 1),
+    }));
   }, [filteredExperiences]);
 
   return (
@@ -704,7 +727,7 @@ export default function App() {
                 </span>
               </h2>
               <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                Pilih kategori pengalaman di bawah, lalu pakai tombol panah di samping kaset untuk menelusuri riwayat dengan mudah.
+                Pilih kategori pengalaman di bawah, lalu klik badge lanyard untuk membalik kartu dan membuka detail lengkap.
               </p>
             </div>
 
@@ -733,48 +756,37 @@ export default function App() {
             </div>
           </div>
 
-          {/* Interactive 3D Vinyl Crate Carousel */}
-          <div className="relative h-[580px] sm:h-[650px] w-full rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5">
+          {/* Interactive Lanyard Rail */}
+          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5 bg-background">
             <Suspense
               fallback={
-                <div className="h-full w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[460px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
-              <VinylCarousel
+              <TeamLanyardRail
                 key={expFilter}
-                records={vinylRecords}
-                backgroundColor={darkMode ? "#0a0a0a" : "#fafaf9"}
-                glowColor={darkMode ? "#f973162b" : "#f973161f"}
-                vignetteColor={darkMode ? "#000000cc" : "#d6d3d166"}
-                textColor={darkMode ? "#fafafa" : "#0a0a0a"}
-                mutedColor={darkMode ? "#a3a3a3" : "#525252"}
-                accentColor="#f97316"
-                crateColor={darkMode ? "#2c2119" : "#8f5c34"}
-                crateStyle={darkMode ? "painted" : "wood"}
-                vinylColor="#0d0d0d"
+                items={lanyardItems}
                 eyebrow={
                   expFilter === "all"
-                    ? "Career"
+                    ? `All Experiences · ${filteredExperiences.length} Badges`
                     : expFilter === "work"
-                      ? "Work"
+                      ? `Work Experience · ${filteredExperiences.length} Badges`
                       : expFilter === "leadership"
-                        ? "Leadership"
+                        ? `Leadership Experience · ${filteredExperiences.length} Badges`
                         : expFilter === "volunteer"
-                          ? "Volunteer"
-                          : "Training"
+                          ? `Volunteer Experience · ${filteredExperiences.length} Badges`
+                          : `Training · ${filteredExperiences.length} Badges`
                 }
-                eyebrowAccent={expFilter === "all" ? "Archive" : "Exp"}
-                eyebrowNote={`${filteredExperiences.length} Items`}
-                stampText="TITIS FAJAR"
-                labelText="ARCHIVE"
-                digHint="Panah / Drag ganti kaset"
-                pullHint="Klik kaset untuk pratinjau"
-                detailLabel="View Details"
-                layout="left"
-                turn={-24}
-                pitch={-18}
-                parallax={0.85}
-                onRecordSelect={(_, idx) => {
+                heading="Flip any badge to explore the journey."
+                caption="Arahkan kursor atau geser rail, tarik badge ke bawah, lalu klik untuk membalik."
+                detailLabel="Lihat Detail"
+                autoplay={false}
+                labels={{
+                  flip: "Klik atau tekan Enter untuk membalik badge",
+                  back: "Klik Lihat Detail untuk membuka penjelasan lengkap (Esc untuk kembali)",
+                  show: "Tampilkan",
+                }}
+                onDetailClick={(_, idx) => {
                   const exp = filteredExperiences[idx];
                   if (exp) openModal(exp, "experience");
                 }}
@@ -787,18 +799,18 @@ export default function App() {
             {[
               {
                 step: "1",
-                title: "Ganti Pengalaman",
-                desc: "Klik tombol panah kiri/kanan di samping kaset, scroll mouse, atau geser kotak.",
+                title: "Pilih & Geser Badge",
+                desc: "Filter kategori di atas, lalu geser rail atau pakai tombol panah untuk mencari pengalaman.",
               },
               {
                 step: "2",
-                title: "Tarik Piringan Vinyl",
-                desc: "Klik kaset yang berada di depan untuk menarik piringan keluar sebagai pratinjau.",
+                title: "Klik untuk Flip",
+                desc: "Klik salah satu badge (atau tarik ke bawah) agar kartu berbalik dan menampilkan ringkasan.",
               },
               {
                 step: "3",
-                title: "Lihat Detail Lengkap",
-                desc: "Klik tombol View Details (atau klik ulang kaset yang terbuka) untuk membaca metrik dan tools.",
+                title: "Klik Lihat Detail",
+                desc: "Tekan tombol Lihat Detail di belakang badge untuk membuka pop-up lengkap berisi metrik dan tools.",
               },
             ].map((guide) => (
               <div
@@ -1261,6 +1273,57 @@ export default function App() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================= HALL OF FAME (TILTED GRID HERO) ================= */}
+      <section id="hall-of-fame" className="py-12 sm:py-16 px-5 sm:px-8 lg:px-12">
+        <div className="max-w-6xl mx-auto">
+          <Suspense
+            fallback={
+              <div className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+            }
+          >
+            <TiltedGridHero
+              images={hallOfFameImages}
+              speed={isMobile ? 3.2 : 3.6}
+              tileHeight={isMobile ? 24 : 30}
+              aspectRatio={isMobile ? 4 / 3 : 16 / 10}
+              maxWidth={isMobile ? 34 : 55}
+              gap={isMobile ? 8 : 6}
+              curve={isMobile ? 64 : 76}
+              fade={isMobile ? 8 : 14}
+              axis={isMobile ? 53 : 54}
+              className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-xl shadow-orange-500/5"
+            >
+              <div className="relative z-10 flex h-full flex-col items-center justify-between py-10 sm:py-12 text-center pointer-events-none">
+                <div className="px-6">
+                  <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+                    Moments &amp; Milestones
+                  </span>
+                  <h2 className="mt-1.5 text-balance text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white">
+                    Hall of Fame
+                  </h2>
+                </div>
+
+                <div className="flex flex-col items-center gap-3 px-6">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {["Work", "College", "Projects", "Community"].map((label) => (
+                      <span
+                        key={label}
+                        className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-neutral-200/80 dark:border-neutral-800 text-neutral-700 dark:text-neutral-200 shadow-sm"
+                      >
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="max-w-lg text-balance text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+                    Kumpulan momen perjalanan karier, perkuliahan, proyek data, dan aktivitas komunitas dari waktu ke waktu.
+                  </p>
+                </div>
+              </div>
+            </TiltedGridHero>
+          </Suspense>
         </div>
       </section>
 
