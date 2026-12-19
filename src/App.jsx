@@ -42,6 +42,7 @@ const LampContainer = lazy(() =>
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
+const MicroSlats = lazy(() => import("@/components/ui/MicroSlats"));
 import {
   PROFILE,
   SKILL_PILLS_LEFT,
@@ -1445,32 +1446,61 @@ export default function App() {
           </LampContainer>
           </Suspense>
 
-          {/* Footer Links */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500 dark:text-neutral-400">
-            <div className="flex items-center gap-6">
-              <a href="#" className="hover:text-orange-600 dark:hover:text-orange-400">
-                Home
-              </a>
-              <a href="#showcase" className="hover:text-orange-600 dark:hover:text-orange-400">
-                Showcase
-              </a>
-              <a href="#works" className="hover:text-orange-600 dark:hover:text-orange-400">
-                Works
-              </a>
-              <a href="#experience" className="hover:text-orange-600 dark:hover:text-orange-400">
-                Experience
-              </a>
-              <a href="#education" className="hover:text-orange-600 dark:hover:text-orange-400">
-                Education
-              </a>
+          {/* Bottom Interactive MicroSlats Background + Footer Links & Typography */}
+          <div className="relative isolate mt-12 rounded-[2rem] overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 px-6 sm:px-10 pt-10 pb-8">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-45 dark:opacity-85">
+              <Suspense fallback={null}>
+                <MicroSlats
+                  preset="swell"
+                  color={darkMode ? "#f97316" : "#ea580c"}
+                  glintColor={darkMode ? "#fff7ed" : "#fb923c"}
+                  backgroundColor={darkMode ? "#0a0a0a" : "#fafaf9"}
+                  slatWidth={10}
+                  slatHeight={24}
+                  gap={3}
+                  roundness={0.75}
+                  interactive
+                  cursorStrength={1}
+                  cursorSize={40}
+                  swirl={0}
+                  trail={1.4}
+                  lean={0}
+                  intro
+                />
+              </Suspense>
             </div>
-            <div>&copy; 2026 {PROFILE.name}. All rights reserved.</div>
-          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-b from-white/80 via-white/30 to-white/10 dark:from-neutral-950/75 dark:via-neutral-950/25 dark:to-transparent"
+            />
 
-          {/* Oversized Editorial Footer Typography */}
-          <div className="mt-8 overflow-hidden select-none text-center">
-            <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-neutral-950/90 dark:text-white/90">
-              {PROFILE.shortName}
+            {/* Footer Links */}
+            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-700 dark:text-neutral-200 font-medium">
+              <div className="flex flex-wrap justify-center items-center gap-6">
+                <a href="#" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Home
+                </a>
+                <a href="#showcase" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Showcase
+                </a>
+                <a href="#works" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Works
+                </a>
+                <a href="#experience" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Experience
+                </a>
+                <a href="#education" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Education
+                </a>
+              </div>
+              <div>&copy; 2026 {PROFILE.name}. All rights reserved.</div>
+            </div>
+
+            {/* Oversized Editorial Footer Typography */}
+            <div className="relative z-10 mt-8 overflow-hidden select-none text-center">
+              <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-neutral-950/90 dark:text-white/95 drop-shadow-sm">
+                {PROFILE.shortName}
+              </div>
             </div>
           </div>
         </div>
