@@ -39,6 +39,7 @@ const BackgroundCubesGrid = lazy(() =>
 const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
+const VinylCarousel = lazy(() => import("@/components/ui/vinyl-carousel"));
 import {
   PROFILE,
   SKILL_PILLS_LEFT,
@@ -137,14 +138,52 @@ export default function App() {
     []
   );
 
-  const filteredExperiences =
-    expFilter === "all"
-      ? EXPERIENCES
-      : expFilter === "volunteer_training"
-        ? EXPERIENCES.filter(
-            (e) => e.category === "volunteer" || e.category === "training"
-          )
-        : EXPERIENCES.filter((e) => e.category === expFilter);
+  const expCounts = useMemo(
+    () => ({
+      all: EXPERIENCES.length,
+      work: EXPERIENCES.filter((e) => e.category === "work").length,
+      leadership: EXPERIENCES.filter((e) => e.category === "leadership").length,
+      volunteer: EXPERIENCES.filter((e) => e.category === "volunteer").length,
+      training: EXPERIENCES.filter((e) => e.category === "training").length,
+    }),
+    []
+  );
+
+  const filteredExperiences = useMemo(
+    () =>
+      expFilter === "all"
+        ? EXPERIENCES
+        : EXPERIENCES.filter((e) => e.category === expFilter),
+    [expFilter]
+  );
+
+  const vinylRecords = useMemo(() => {
+    const patterns = ["sun", "stripes", "grid", "waves", "sunset", "bar", "dots", "checker"];
+    const categoryLabel = {
+      work: "Work Experience",
+      leadership: "Leadership Experience",
+      volunteer: "Volunteer Experience",
+      training: "Training",
+    };
+    return filteredExperiences.map((exp, idx) => {
+      const topMetric = exp.metrics?.[0];
+      return {
+        category: categoryLabel[exp.category] || exp.category,
+        title: exp.role,
+        artist: exp.company,
+        meta: topMetric
+          ? `${exp.period} | ${topMetric.value} ${topMetric.label}`
+          : `${exp.period} | ${exp.location}`,
+        image: exp.image,
+        pattern: patterns[idx % patterns.length],
+        letter: exp.company ? exp.company.charAt(0).toUpperCase() : "F",
+        baseColor: "#141414",
+        mainColor: "#f97316",
+        accentColor: "#262626",
+        inkColor: "#ffffff",
+      };
+    });
+  }, [filteredExperiences]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -665,25 +704,27 @@ export default function App() {
                 </span>
               </h2>
               <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                Klik setiap pengalaman di bawah ini untuk melihat detail metrik, pencapaian, dan tools.
+                Pilih kategori pengalaman di bawah, lalu pakai tombol panah di samping kaset untuk menelusuri riwayat dengan mudah.
               </p>
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex flex-wrap p-1 rounded-2xl sm:rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 self-start">
+            <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 self-start shadow-sm">
               {[
-                { id: "all", label: `All (${EXPERIENCES.length})` },
-                { id: "work", label: "Work" },
-                { id: "leadership", label: "Leadership" },
-                { id: "volunteer_training", label: "Training & Volunteer" },
+                { id: "all", label: `All (${expCounts.all})` },
+                { id: "work", label: `Work Experience (${expCounts.work})` },
+                { id: "leadership", label: `Leadership Experience (${expCounts.leadership})` },
+                { id: "volunteer", label: `Volunteer Experience (${expCounts.volunteer})` },
+                { id: "training", label: `Training (${expCounts.training})` },
               ].map((tab) => (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setExpFilter(tab.id)}
-                  className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     expFilter === tab.id
-                      ? "bg-gradient-to-r from-orange-500 to-neutral-900 text-white shadow-sm"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                      ? "bg-orange-500 text-neutral-950 shadow-sm"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800"
                   }`}
                 >
                   {tab.label}
@@ -692,132 +733,91 @@ export default function App() {
             </div>
           </div>
 
-          {/* Clickable 3D Card Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {filteredExperiences.map((exp, idx) => {
-              const isWide =
-                expFilter === "all" &&
-                (exp.id === "pelindo" ||
-                  exp.id === "bi-seasonal" ||
-                  exp.id === "genbi" ||
-                  exp.id === "bangkit");
-              const topMetric = exp.metrics?.[0];
+          {/* Interactive 3D Vinyl Crate Carousel */}
+          <div className="relative h-[580px] sm:h-[650px] w-full rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5">
+            <Suspense
+              fallback={
+                <div className="h-full w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+              }
+            >
+              <VinylCarousel
+                key={expFilter}
+                records={vinylRecords}
+                backgroundColor={darkMode ? "#0a0a0a" : "#fafaf9"}
+                glowColor={darkMode ? "#f973162b" : "#f973161f"}
+                vignetteColor={darkMode ? "#000000cc" : "#d6d3d166"}
+                textColor={darkMode ? "#fafafa" : "#0a0a0a"}
+                mutedColor={darkMode ? "#a3a3a3" : "#525252"}
+                accentColor="#f97316"
+                crateColor={darkMode ? "#2c2119" : "#8f5c34"}
+                crateStyle={darkMode ? "painted" : "wood"}
+                vinylColor="#0d0d0d"
+                eyebrow={
+                  expFilter === "all"
+                    ? "Career"
+                    : expFilter === "work"
+                      ? "Work"
+                      : expFilter === "leadership"
+                        ? "Leadership"
+                        : expFilter === "volunteer"
+                          ? "Volunteer"
+                          : "Training"
+                }
+                eyebrowAccent={expFilter === "all" ? "Archive" : "Exp"}
+                eyebrowNote={`${filteredExperiences.length} Items`}
+                stampText="TITIS FAJAR"
+                labelText="ARCHIVE"
+                digHint="Panah / Drag ganti kaset"
+                pullHint="Klik kaset untuk pratinjau"
+                detailLabel="View Details"
+                layout="left"
+                turn={-24}
+                pitch={-18}
+                parallax={0.85}
+                onRecordSelect={(_, idx) => {
+                  const exp = filteredExperiences[idx];
+                  if (exp) openModal(exp, "experience");
+                }}
+              />
+            </Suspense>
+          </div>
 
-              return (
-                <CardContainer
-                  key={exp.id}
-                  containerClassName={`py-0 w-full h-full ${isWide ? "md:col-span-2 lg:col-span-2" : ""}`}
-                  className="w-full h-full"
-                >
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => openModal(exp, "experience")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        openModal(exp, "experience");
-                      }
-                    }}
-                    className="w-full h-full cursor-pointer text-left"
-                  >
-                    <CardBody className="bg-white dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 border border-neutral-200/80 dark:border-neutral-800 hover:border-orange-300 dark:hover:border-orange-700 w-full h-full rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-colors">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <CardItem
-                            translateZ="35"
-                            className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/60 dark:border-orange-800/50"
-                          >
-                            {exp.category === "work"
-                              ? "Work"
-                              : exp.category === "leadership"
-                                ? "Leadership"
-                                : exp.category === "training"
-                                  ? "Training"
-                                  : "Volunteer"}
-                          </CardItem>
-                          <CardItem
-                            translateZ="35"
-                            className="text-[11px] font-mono text-neutral-500 dark:text-neutral-400"
-                          >
-                            {exp.period}
-                          </CardItem>
-                        </div>
-
-                        {exp.image && (
-                          <CardItem translateZ="80" className="w-full mt-4">
-                            <div
-                              className={`relative w-full overflow-hidden rounded-2xl border border-neutral-200/70 dark:border-neutral-800 bg-neutral-900 ${
-                                isWide ? "h-48 sm:h-52" : "h-36 sm:h-40"
-                              }`}
-                            >
-                              <img
-                                src={exp.image}
-                                alt={exp.role}
-                                loading="lazy"
-                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105"
-                              />
-                              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                              {topMetric && (
-                                <span className="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-neutral-950 shadow-sm">
-                                  {topMetric.value} · {topMetric.label}
-                                </span>
-                              )}
-                            </div>
-                          </CardItem>
-                        )}
-
-                        <CardItem
-                          translateZ="50"
-                          className="mt-4 text-lg sm:text-xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors leading-snug"
-                        >
-                          {exp.role}
-                        </CardItem>
-                        <CardItem
-                          as="p"
-                          translateZ="40"
-                          className="mt-1 text-xs sm:text-sm font-semibold text-neutral-500 dark:text-neutral-400"
-                        >
-                          {exp.company} &bull; {exp.location}
-                        </CardItem>
-                        <CardItem
-                          as="p"
-                          translateZ="30"
-                          className={`mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed ${
-                            isWide ? "line-clamp-2" : "line-clamp-2"
-                          }`}
-                        >
-                          {exp.summary}
-                        </CardItem>
-                      </div>
-
-                      <div className="mt-5 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
-                        <CardItem
-                          translateZ="25"
-                          className="flex flex-wrap gap-1 overflow-hidden max-h-6"
-                        >
-                          {exp.tools.slice(0, isWide ? 3 : 2).map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </CardItem>
-                        <CardItem
-                          translateZ="35"
-                          className="inline-flex items-center gap-1 shrink-0 text-xs font-bold text-orange-600 dark:text-orange-400"
-                        >
-                          <span>Details</span>
-                          <ChevronRight className="w-3.5 h-3.5 group-hover/card:translate-x-0.5 transition-transform" />
-                        </CardItem>
-                      </div>
-                    </CardBody>
-                  </div>
-                </CardContainer>
-              );
-            })}
+          {/* Simple How-to-Use Guide */}
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              {
+                step: "1",
+                title: "Ganti Pengalaman",
+                desc: "Klik tombol panah kiri/kanan di samping kaset, scroll mouse, atau geser kotak.",
+              },
+              {
+                step: "2",
+                title: "Tarik Piringan Vinyl",
+                desc: "Klik kaset yang berada di depan untuk menarik piringan keluar sebagai pratinjau.",
+              },
+              {
+                step: "3",
+                title: "Lihat Detail Lengkap",
+                desc: "Klik tombol View Details (atau klik ulang kaset yang terbuka) untuk membaca metrik dan tools.",
+              },
+            ].map((guide) => (
+              <div
+                key={guide.step}
+                className="flex items-start gap-3 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/80 px-4 py-3.5 shadow-sm"
+              >
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-500/15 text-xs font-bold text-orange-600 dark:text-orange-400">
+                  {guide.step}
+                </span>
+                <div>
+                  <h3 className="text-xs sm:text-sm font-bold text-neutral-950 dark:text-white">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    {guide.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
