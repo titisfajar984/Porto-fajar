@@ -93,7 +93,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee 32s linear infinite;
+  animation: marquee 44s linear infinite;
 }
 
 .animate-marquee:hover {

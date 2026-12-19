@@ -61,6 +61,31 @@ const LOGOS: Logo[] = [
     alt: "Kiwoom Sekuritas Indonesia",
     imgClassName: "max-h-8 sm:max-h-10",
   },
+  {
+    src: "/logos/telkom.webp",
+    alt: "Telkom Indonesia",
+    imgClassName: "max-h-12 sm:max-h-14",
+  },
+  {
+    src: "/logos/novo-club.webp",
+    alt: "Novo Club by ParagonCorp",
+    imgClassName: "max-h-11 sm:max-h-12",
+  },
+  {
+    src: "/logos/yri.webp",
+    alt: "Youth Ranger Indonesia",
+    imgClassName: "max-h-9 sm:max-h-10",
+  },
+  {
+    src: "/logos/trash-ranger.webp",
+    alt: "TrashRanger.id",
+    imgClassName: "max-h-14 sm:max-h-16",
+  },
+  {
+    src: "/logos/perbanas.webp",
+    alt: "Universitas Hayam Wuruk Perbanas Surabaya",
+    imgClassName: "max-h-10 sm:max-h-11",
+  },
 ];
 
 type LogoCloudProps = React.ComponentProps<"div">;
