@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,7 +9,32 @@ import {
   CheckCircle2,
   Wrench,
   FolderOpen,
+  X,
 } from "lucide-react";
+
+const EXPERIENCE_GALLERY = {
+  pelindo: [
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.29.jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (1).jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (2).jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (2).jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (3).jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-21 at 09.39.11.jpeg",
+  ],
+  novoclub: [
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24.jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (1).jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (2).jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (3).jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25.jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25 (1).jpeg",
+  ],
+  yri: [
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.10.jpeg",
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.11.jpeg",
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.42.14.jpeg",
+  ],
+};
 
 const CATEGORY_LABELS = {
   work: "Work Experience",
@@ -23,6 +49,8 @@ export default function ExperienceDetailPage({
   onBack,
   onSelectExperience,
 }) {
+  const [lightboxSrc, setLightboxSrc] = useState(null);
+  const galleryPhotos = EXPERIENCE_GALLERY[exp.id] || [];
   const currentIdx = allExperiences.findIndex((e) => e.id === exp.id);
   const prevExp = currentIdx > 0 ? allExperiences[currentIdx - 1] : null;
   const nextExp =
@@ -177,18 +205,80 @@ export default function ExperienceDetailPage({
           </section>
         )}
 
-        {/* Documentation Folder Hint */}
-        <section className="rounded-2xl border border-dashed border-orange-300 dark:border-orange-800/70 bg-orange-50/50 dark:bg-orange-950/20 p-5 sm:p-6 mb-12 flex items-start gap-3.5">
-          <FolderOpen className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
-          <div className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-            <strong className="text-neutral-950 dark:text-white">Galeri Dokumentasi:</strong>{" "}
-            Foto kegiatan asli dapat ditambahkan ke folder{" "}
-            <code className="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-orange-600 dark:text-orange-400">
-              public/dokumentasi/pengalaman/
-            </code>{" "}
-            dan akan langsung tampil di halaman ini.
-          </div>
-        </section>
+        {/* Documentation Gallery */}
+        {galleryPhotos.length > 0 ? (
+          <section className="mb-12">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 flex items-center gap-2">
+                <FolderOpen className="w-4 h-4" />
+                <span>Galeri Dokumentasi ({galleryPhotos.length} Foto)</span>
+              </h2>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                Klik foto untuk memperbesar
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {galleryPhotos.map((src, idx) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setLightboxSrc(src)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 shadow-sm cursor-pointer"
+                >
+                  <img
+                    src={src}
+                    alt={`${exp.company} dokumentasi ${idx + 1}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <section className="rounded-2xl border border-dashed border-orange-300 dark:border-orange-800/70 bg-orange-50/50 dark:bg-orange-950/20 p-5 sm:p-6 mb-12 flex items-start gap-3.5">
+            <FolderOpen className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              <strong className="text-neutral-950 dark:text-white">Galeri Dokumentasi:</strong>{" "}
+              Foto kegiatan asli dapat ditambahkan ke folder{" "}
+              <code className="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-orange-600 dark:text-orange-400">
+                public/dokumentasi/pengalaman/
+              </code>{" "}
+              dan akan langsung tampil di halaman ini.
+            </div>
+          </section>
+        )}
+
+        {/* Lightbox */}
+        <AnimatePresence>
+          {lightboxSrc && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setLightboxSrc(null)}
+              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxSrc(null)}
+                aria-label="Tutup foto"
+                className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-orange-500 hover:text-neutral-950 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <motion.img
+                initial={{ scale: 0.92, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.92, opacity: 0 }}
+                src={lightboxSrc}
+                alt="Preview dokumentasi"
+                onClick={(e) => e.stopPropagation()}
+                className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Previous / Next Experience Navigation */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-neutral-200 dark:border-neutral-800">
