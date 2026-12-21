@@ -40,7 +40,7 @@ const BackgroundCubesGrid = lazy(() =>
 const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
-const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
+const StickyServicesStack = lazy(() => import("@/components/ui/sticky-services-stack"));
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
@@ -286,7 +286,7 @@ export default function App() {
     }));
   }, [filteredExperiences]);
 
-  const publicationArcItems = useMemo(() => {
+  const publicationStackItems = useMemo(() => {
     const covers = [
       "/projects/sentiment.webp",
       "/projects/papan-pasar.webp",
@@ -294,9 +294,20 @@ export default function App() {
     ];
     return PUBLICATIONS.map((pub, idx) => ({
       id: `pub-${idx}`,
-      image: covers[idx % covers.length],
-      title: pub.title,
-      caption: `${pub.badge} · ${pub.venue}`,
+      indexLabel: String(idx + 1),
+      category: `(${pub.badge})`,
+      headline: pub.title,
+      description: `${pub.venue} - ${pub.summary}`,
+      customPreview: (
+        <div className="relative aspect-[16/9] w-full max-w-[360px] overflow-hidden rounded-2xl border border-neutral-200/70 dark:border-white/15 bg-neutral-900 shadow-lg">
+          <img
+            src={covers[idx % covers.length]}
+            alt={pub.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      ),
     }));
   }, []);
 
@@ -1382,46 +1393,21 @@ export default function App() {
               </p>
             </div>
           </div>
-          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xl shadow-orange-500/5">
+          <div className="rounded-[2rem] border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5 overflow-clip">
             <Suspense
               fallback={
                 <div className="h-[420px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
-              <ArcGallery
-                key={`pub-arc-${darkMode ? "dark" : "light"}`}
-                items={publicationArcItems}
-                curve={1}
-                split={0.85}
-                parallax={1}
-                ratio={1.5}
-                accent={darkMode ? "#fb923c" : "#ea580c"}
-                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
-                titleWeight={700}
-                captionWeight={500}
-                showArrows
-                stageClassName="h-[400px] sm:h-[480px] lg:h-[520px]"
-                onItemClick={(_, idx) => {
-                  const pub = PUBLICATIONS[idx];
-                  if (pub) {
-                    openModal(
-                      {
-                        title: pub.title,
-                        subtitle: pub.venue,
-                        impact: pub.badge,
-                        description: pub.summary,
-                        highlights: [pub.summary],
-                        tools: ["Research", "Data Analysis", "Publication"],
-                      },
-                      "project"
-                    );
-                  }
-                }}
-                cursor={
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
-                    Read ↗
-                  </span>
-                }
+              <StickyServicesStack
+                theme={darkMode ? "dark" : "light"}
+                sectionLabel="(Publications & Research)"
+                sectionIntro="Peer-reviewed journal, undergraduate thesis, and ISO/IEC 27001:2022 IT governance audit."
+                ctaLabel="Let's collaborate"
+                ctaHref="#contact"
+                items={publicationStackItems}
+                enableStackDimming
+                animatePreviews
               />
             </Suspense>
           </div>
