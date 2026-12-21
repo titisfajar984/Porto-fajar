@@ -40,7 +40,7 @@ const BackgroundCubesGrid = lazy(() =>
 const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
-const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
+const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
 const MicroSlats = lazy(() => import("@/components/ui/MicroSlats"));
@@ -260,28 +260,19 @@ export default function App() {
     [expFilter]
   );
 
-  const lanyardItems = useMemo(() => {
+  const arcExperienceItems = useMemo(() => {
     const categoryLabel = {
       work: "Work",
       leadership: "Leadership",
       volunteer: "Volunteer",
       training: "Training",
     };
-    const toneMap = {
-      work: 1,
-      leadership: 3,
-      volunteer: 5,
-      training: 2,
-    };
-    return filteredExperiences.map((exp, idx) => ({
+    return filteredExperiences.map((exp) => ({
       id: exp.id,
-      name: exp.company,
-      role: exp.role,
-      team: `${categoryLabel[exp.category] || exp.category} · ${exp.period}`,
       image: exp.image,
-      bio: exp.summary,
-      tags: (exp.tools || []).slice(0, 3),
-      tone: toneMap[exp.category] || ((idx % 5) + 1),
+      title: exp.role,
+      caption: `${categoryLabel[exp.category] || exp.category} · ${exp.company} · ${exp.period}`,
+      href: `#/experience/${encodeURIComponent(exp.id)}`,
     }));
   }, [filteredExperiences]);
 
@@ -828,7 +819,7 @@ export default function App() {
                 </span>
               </h2>
               <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                Pilih kategori pengalaman di bawah, lalu klik badge lanyard untuk membalik kartu dan membuka detail lengkap.
+                Pilih kategori pengalaman di bawah, geser galeri (drag / scroll / tombol panah), lalu klik kartu untuk membuka halaman detail lengkap.
               </p>
             </div>
 
@@ -857,40 +848,34 @@ export default function App() {
             </div>
           </div>
 
-          {/* Interactive Lanyard Rail */}
-          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5 bg-background">
+          {/* Interactive WebGL ArcGallery */}
+          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xl shadow-orange-500/5">
             <Suspense
               fallback={
-                <div className="h-[460px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[460px] sm:h-[540px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
-              <TeamLanyardRail
-                key={expFilter}
-                items={lanyardItems}
-                eyebrow={
-                  expFilter === "all"
-                    ? `All Experiences · ${filteredExperiences.length} Badges`
-                    : expFilter === "work"
-                      ? `Work Experience · ${filteredExperiences.length} Badges`
-                      : expFilter === "leadership"
-                        ? `Leadership Experience · ${filteredExperiences.length} Badges`
-                        : expFilter === "volunteer"
-                          ? `Volunteer Experience · ${filteredExperiences.length} Badges`
-                          : `Training · ${filteredExperiences.length} Badges`
+              <ArcGallery
+                key={`${expFilter}-${darkMode ? "dark" : "light"}`}
+                items={arcExperienceItems}
+                curve={1}
+                split={0.85}
+                parallax={1}
+                ratio={1.48}
+                accent={darkMode ? "#fb923c" : "#ea580c"}
+                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
+                titleWeight={700}
+                captionWeight={500}
+                showArrows
+                stageClassName="h-[430px] sm:h-[520px] lg:h-[560px]"
+                onItemClick={(item) => {
+                  if (item.id) navigateToExperience(item.id);
+                }}
+                cursor={
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
+                    Detail ↗
+                  </span>
                 }
-                heading="Flip any badge to explore the journey."
-                caption="Arahkan kursor atau geser rail, tarik badge ke bawah, lalu klik untuk membalik."
-                detailLabel="Lihat Detail"
-                autoplay={false}
-                labels={{
-                  flip: "Klik atau tekan Enter untuk membalik badge",
-                  back: "Klik Lihat Detail untuk membuka penjelasan lengkap (Esc untuk kembali)",
-                  show: "Tampilkan",
-                }}
-                onDetailClick={(_, idx) => {
-                  const exp = filteredExperiences[idx];
-                  if (exp) navigateToExperience(exp.id);
-                }}
               />
             </Suspense>
           </div>
@@ -900,18 +885,18 @@ export default function App() {
             {[
               {
                 step: "1",
-                title: "Pilih & Geser Badge",
-                desc: "Filter kategori di atas, lalu geser rail atau pakai tombol panah untuk mencari pengalaman.",
+                title: "Filter & Jelajahi",
+                desc: "Pilih kategori di atas, lalu gunakan tombol panah kiri/kanan di samping galeri untuk berpindah pengalaman.",
               },
               {
                 step: "2",
-                title: "Klik untuk Flip",
-                desc: "Klik salah satu badge (atau tarik ke bawah) agar kartu berbalik dan menampilkan ringkasan.",
+                title: "Scroll atau Drag",
+                desc: "Geser layar atau scroll mouse untuk efek lengkung 3D Arc yang halus.",
               },
               {
                 step: "3",
-                title: "Klik Lihat Detail",
-                desc: "Tekan tombol Lihat Detail di belakang badge untuk membuka pop-up lengkap berisi metrik dan tools.",
+                title: "Klik untuk Detail",
+                desc: "Klik kartu pengalaman mana pun untuk membuka halaman lengkap berisi metrik, pencapaian, dan galeri foto asli.",
               },
             ].map((guide) => (
               <div
