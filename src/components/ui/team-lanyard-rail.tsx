@@ -1468,9 +1468,8 @@ export function TeamLanyardRail({
     }
     if (cancelled || p.mode || p.index < 0) return;
     stop();
-    if ((p.kind !== "mouse" || L.size.carousel) && L.active !== p.index)
-      setActive(p.index);
-    else pendingOpen.current = p.index;
+    if (L.active !== p.index) setActive(p.index);
+    pendingOpen.current = p.index;
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {

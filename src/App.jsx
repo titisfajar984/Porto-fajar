@@ -31,6 +31,7 @@ import { LogoCloud } from "@/components/ui/logo-cloud-2";
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 
 const DetailModal = lazy(() => import("./components/DetailModal"));
+const ExperienceDetailPage = lazy(() => import("./components/ExperienceDetailPage"));
 const GlassFolder = lazy(() => import("@/components/ui/glass-folder-cards"));
 const PerspectiveTunnelHero = lazy(() => import("@/components/ui/perspective-tunnel-hero"));
 const BackgroundCubesGrid = lazy(() =>
@@ -62,6 +63,38 @@ export default function App() {
   const [expFilter, setExpFilter] = useState("all");
   const [folderWidth, setFolderWidth] = useState(332);
   const [isMobile, setIsMobile] = useState(false);
+  const [activeExpId, setActiveExpId] = useState(() => {
+    const m = window.location.hash.match(/^#\/experience\/([^/?#]+)/);
+    return m ? decodeURIComponent(m[1]) : null;
+  });
+
+  useEffect(() => {
+    const syncHash = () => {
+      const m = window.location.hash.match(/^#\/experience\/([^/?#]+)/);
+      setActiveExpId(m ? decodeURIComponent(m[1]) : null);
+    };
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  const navigateToExperience = (id) => {
+    window.location.hash = `#/experience/${encodeURIComponent(id)}`;
+    setActiveExpId(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateBackToExperience = () => {
+    window.location.hash = "#experience";
+    setActiveExpId(null);
+    setTimeout(() => {
+      document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  };
+
+  const activeExperience = useMemo(
+    () => (activeExpId ? EXPERIENCES.find((e) => e.id === activeExpId) || null : null),
+    [activeExpId]
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 639px)");
@@ -232,6 +265,30 @@ export default function App() {
       tone: toneMap[exp.category] || ((idx % 5) + 1),
     }));
   }, [filteredExperiences]);
+
+  if (activeExperience) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 overflow-x-clip">
+          <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+          <Suspense
+            fallback={
+              <div className="min-h-screen pt-32 px-6 text-center text-sm text-neutral-500">
+                Memuat halaman pengalaman...
+              </div>
+            }
+          >
+            <ExperienceDetailPage
+              exp={activeExperience}
+              allExperiences={EXPERIENCES}
+              onBack={navigateBackToExperience}
+              onSelectExperience={navigateToExperience}
+            />
+          </Suspense>
+        </div>
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -813,7 +870,7 @@ export default function App() {
                 }}
                 onDetailClick={(_, idx) => {
                   const exp = filteredExperiences[idx];
-                  if (exp) openModal(exp, "experience");
+                  if (exp) navigateToExperience(exp.id);
                 }}
               />
             </Suspense>
@@ -1397,58 +1454,9 @@ export default function App() {
       {/* ================= FINAL CTA & OVERSIZED FOOTER ================= */}
       <footer id="contact" className="pt-10 pb-8 px-5 sm:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
-          {/* Obsidian & Orange Lamp CTA Banner */}
-          <Suspense
-            fallback={
-              <div className="min-h-[36rem] rounded-[2.5rem] bg-neutral-950" />
-            }
-          >
-          <LampContainer className="min-h-[40rem] sm:min-h-[44rem] rounded-[2.5rem] border border-neutral-800/80 shadow-2xl shadow-orange-500/15">
-            <motion.h2
-              initial={{ opacity: 0.5, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.7, ease: "easeInOut" }}
-              className="mt-4 text-center text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white"
-            >
-              Let&apos;s Make It{" "}
-              <span className="text-orange-400">Happen</span>
-            </motion.h2>
-            <p className="mt-4 text-center text-sm sm:text-base text-neutral-300 max-w-xl mx-auto">
-              Looking for a Data Analyst or BI Specialist to turn your data into clear decisions? Let&apos;s collaborate.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-orange-500 text-neutral-950 font-semibold text-sm hover:bg-orange-400 transition-transform hover:scale-[1.03] shadow-lg shadow-orange-500/25"
-              >
-                <Mail className="w-4 h-4" />
-                <span>{PROFILE.email}</span>
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition-transform hover:scale-[1.03]"
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={PROFILE.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition-transform hover:scale-[1.03]"
-              >
-                <AtSign className="w-4 h-4" />
-                <span>{PROFILE.instagramHandle}</span>
-              </a>
-            </div>
-          </LampContainer>
-          </Suspense>
-
-          {/* Bottom Interactive MicroSlats Background + Footer Links & Typography */}
-          <div className="relative isolate mt-12 rounded-[2rem] overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 px-6 sm:px-10 pt-10 pb-8">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-45 dark:opacity-85">
+          {/* Obsidian & Orange MicroSlats CTA Banner */}
+          <div className="relative isolate min-h-[30rem] sm:min-h-[34rem] rounded-[2.5rem] border-2 border-neutral-300 dark:border-neutral-700 hover:border-orange-500/60 dark:hover:border-orange-500/60 transition-colors shadow-2xl shadow-orange-500/15 overflow-hidden flex flex-col items-center justify-center px-6 py-16">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-55 dark:opacity-90">
               <Suspense fallback={null}>
                 <MicroSlats
                   preset="swell"
@@ -1471,36 +1479,77 @@ export default function App() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-b from-white/80 via-white/30 to-white/10 dark:from-neutral-950/75 dark:via-neutral-950/25 dark:to-transparent"
+              className="pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-b from-white/75 via-white/35 to-white/15 dark:from-neutral-950/70 dark:via-neutral-950/35 dark:to-neutral-950/20"
             />
 
-            {/* Footer Links */}
-            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-700 dark:text-neutral-200 font-medium">
-              <div className="flex flex-wrap justify-center items-center gap-6">
-                <a href="#" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Home
-                </a>
-                <a href="#showcase" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Showcase
-                </a>
-                <a href="#works" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Works
-                </a>
-                <a href="#experience" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Experience
-                </a>
-                <a href="#education" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Education
-                </a>
-              </div>
-              <div>&copy; 2026 {PROFILE.name}. All rights reserved.</div>
+            <motion.h2
+              initial={{ opacity: 0.5, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.15, duration: 0.7, ease: "easeInOut" }}
+              className="relative z-10 text-center text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white"
+            >
+              Let&apos;s Make It{" "}
+              <span className="text-orange-600 dark:text-orange-400">Happen</span>
+            </motion.h2>
+            <p className="relative z-10 mt-4 text-center text-sm sm:text-base text-neutral-700 dark:text-neutral-200 max-w-xl mx-auto">
+              Looking for a Data Analyst or BI Specialist to turn your data into clear decisions? Let&apos;s collaborate.
+            </p>
+            <div className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-orange-500 text-neutral-950 font-semibold text-sm hover:bg-orange-400 transition-transform hover:scale-[1.03] shadow-lg shadow-orange-500/25"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{PROFILE.email}</span>
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-neutral-300/80 dark:border-white/20 text-neutral-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={PROFILE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-neutral-300/80 dark:border-white/20 text-neutral-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
+              >
+                <AtSign className="w-4 h-4" />
+                <span>{PROFILE.instagramHandle}</span>
+              </a>
             </div>
+          </div>
 
-            {/* Oversized Editorial Footer Typography */}
-            <div className="relative z-10 mt-8 overflow-hidden select-none text-center">
-              <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-neutral-950/90 dark:text-white/95 drop-shadow-sm">
-                {PROFILE.shortName}
-              </div>
+          {/* Footer Links */}
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+            <div className="flex flex-wrap justify-center items-center gap-6">
+              <a href="#" className="hover:text-orange-600 dark:hover:text-orange-400">
+                Home
+              </a>
+              <a href="#showcase" className="hover:text-orange-600 dark:hover:text-orange-400">
+                Showcase
+              </a>
+              <a href="#works" className="hover:text-orange-600 dark:hover:text-orange-400">
+                Works
+              </a>
+              <a href="#experience" className="hover:text-orange-600 dark:hover:text-orange-400">
+                Experience
+              </a>
+              <a href="#education" className="hover:text-orange-600 dark:hover:text-orange-400">
+                Education
+              </a>
+            </div>
+            <div>&copy; 2026 {PROFILE.name}. All rights reserved.</div>
+          </div>
+
+          {/* Oversized Editorial Footer Typography */}
+          <div className="mt-8 overflow-hidden select-none text-center">
+            <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-neutral-950/90 dark:text-white/90">
+              {PROFILE.shortName}
             </div>
           </div>
         </div>
