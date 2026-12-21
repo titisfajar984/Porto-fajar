@@ -63,8 +63,8 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
 }
 
 const RATIO = 96 / 62;
-const MAX_W = 180;
-const MIN_RAIL_W = 140;
+const MAX_W = 198;
+const MIN_RAIL_W = 154;
 const EM = 11.2;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
@@ -559,33 +559,36 @@ const BadgeFaces = React.memo(function BadgeFaces({
       >
         <Band tone={tone} />
         <Hole />
-        <span className="absolute inset-x-[0.85em] top-[2.6em] block">
-          <span className="block truncate text-[0.95em] font-semibold leading-tight">
-            {item.name}
-          </span>
-          <span className="block truncate text-[0.72em] leading-snug text-muted-foreground">
-            {item.role}
-          </span>
-        </span>
-        {item.bio && (
-          <span className="absolute inset-x-[0.85em] top-[5.1em] block">
-            <span data-bio className="line-clamp-4 block text-[0.74em] leading-[1.4]">
-              {item.bio}
+        <span className="absolute inset-x-[0.85em] top-[2.55em] bottom-[4.35em] flex flex-col gap-[0.42em] overflow-hidden">
+          <span className="block shrink-0">
+            <span className="block truncate text-[0.9em] font-semibold leading-tight">
+              {item.name}
+            </span>
+            <span className="block truncate text-[0.68em] leading-snug text-muted-foreground">
+              {item.role}
             </span>
           </span>
-        )}
-        {tags.length > 0 && (
-          <span className="absolute inset-x-[0.85em] top-[9.8em] flex flex-wrap gap-[0.28em]">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="block rounded-full border border-border bg-muted/60 px-[0.6em] py-[0.16em] text-[0.6em] leading-tight text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </span>
-        )}
+          {item.bio && (
+            <span
+              data-bio
+              className="line-clamp-3 block overflow-hidden text-[0.66em] leading-[1.35] text-card-foreground/90"
+            >
+              {item.bio}
+            </span>
+          )}
+          {tags.length > 0 && (
+            <span className="mt-auto flex shrink-0 flex-wrap gap-[0.22em] overflow-hidden max-h-[2.6em]">
+              {tags.slice(0, 2).map((tag) => (
+                <span
+                  key={tag}
+                  className="block rounded-full border border-border bg-muted/80 px-[0.55em] py-[0.14em] text-[0.54em] font-medium leading-tight text-muted-foreground"
+                >
+                  {tag}
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
         {hasDetail ? (
           <span
             aria-hidden="true"
@@ -774,7 +777,7 @@ export function TeamLanyardRail({
       const carousel = railW < MIN_RAIL_W;
       const W =
         Math.round(
-          (carousel ? clamp(width * 0.44, 138, 174) : railW) * 4
+          (carousel ? clamp(width * 0.48, 152, 192) : railW) * 4
         ) / 4;
       setSize((old) =>
         Math.abs(old.width - width) < 0.5 &&
