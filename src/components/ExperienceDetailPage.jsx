@@ -14,25 +14,25 @@ import {
 
 const EXPERIENCE_GALLERY = {
   pelindo: [
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.29.jpeg",
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (1).jpeg",
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (2).jpeg",
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (2).jpeg",
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (3).jpeg",
-    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-21 at 09.39.11.jpeg",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-01.webp",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-02.webp",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-03.webp",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-04.webp",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-05.webp",
+    "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-06.webp",
   ],
   novoclub: [
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24.jpeg",
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (1).jpeg",
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (2).jpeg",
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (3).jpeg",
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25.jpeg",
-    "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25 (1).jpeg",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-01.webp",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-02.webp",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-03.webp",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-04.webp",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-05.webp",
+    "/dokumentasi/pengalaman/novoclub-paragon/novoclub-06.webp",
   ],
   yri: [
-    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.10.jpeg",
-    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.11.jpeg",
-    "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.42.14.jpeg",
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-01.webp",
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-02.webp",
+    "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-03.webp",
   ],
 };
 

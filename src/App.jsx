@@ -204,23 +204,23 @@ export default function App() {
   const hallOfFameImages = useMemo(
     () => [
       // Real Documentation: PT Pelindo Terminal Petikemas
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.29.jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 1" },
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (1).jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 2" },
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.30 (2).jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 3" },
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (2).jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 4" },
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-20 at 12.58.31 (3).jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 5" },
-      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/WhatsApp Image 2026-12-21 at 09.39.11.jpeg", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 6" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-01.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 1" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-02.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 2" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-03.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 3" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-04.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 4" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-05.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 5" },
+      { src: "/dokumentasi/pengalaman/pelindo-terminal-petikemas/pelindo-06.webp", alt: "PT Pelindo Terminal Petikemas - Dokumentasi 6" },
       // Real Documentation: Novo Club by ParagonCorp
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24.jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 1" },
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (1).jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 2" },
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (2).jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 3" },
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.24 (3).jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 4" },
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25.jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 5" },
-      { src: "/dokumentasi/pengalaman/novoclub-paragon/WhatsApp Image 2026-12-21 at 09.46.25 (1).jpeg", alt: "Novo Club by ParagonCorp - Dokumentasi 6" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-01.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 1" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-02.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 2" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-03.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 3" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-04.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 4" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-05.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 5" },
+      { src: "/dokumentasi/pengalaman/novoclub-paragon/novoclub-06.webp", alt: "Novo Club by ParagonCorp - Dokumentasi 6" },
       // Real Documentation: Youth Ranger Indonesia
-      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.10.jpeg", alt: "Youth Ranger Indonesia - Dokumentasi 1" },
-      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.41.11.jpeg", alt: "Youth Ranger Indonesia - Dokumentasi 2" },
-      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/WhatsApp Image 2026-12-21 at 09.42.14.jpeg", alt: "Youth Ranger Indonesia - Dokumentasi 3" },
+      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-01.webp", alt: "Youth Ranger Indonesia - Dokumentasi 1" },
+      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-02.webp", alt: "Youth Ranger Indonesia - Dokumentasi 2" },
+      { src: "/dokumentasi/pengalaman/youth-ranger-indonesia/yri-03.webp", alt: "Youth Ranger Indonesia - Dokumentasi 3" },
       // Project & Experience Covers
       { src: "/experience/exp-pelindo.webp", alt: "PT Pelindo Terminal Petikemas - Treasury Data Analyst" },
       { src: "/projects/giro.webp", alt: "Giro Balance & Interest Return Dashboard" },
