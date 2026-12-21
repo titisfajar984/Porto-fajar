@@ -41,6 +41,7 @@ const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
 const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
+const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
 const MicroSlats = lazy(() => import("@/components/ui/MicroSlats"));
@@ -260,21 +261,44 @@ export default function App() {
     [expFilter]
   );
 
-  const arcExperienceItems = useMemo(() => {
+  const lanyardItems = useMemo(() => {
     const categoryLabel = {
       work: "Work",
       leadership: "Leadership",
       volunteer: "Volunteer",
       training: "Training",
     };
-    return filteredExperiences.map((exp) => ({
+    const toneMap = {
+      work: 1,
+      leadership: 3,
+      volunteer: 5,
+      training: 2,
+    };
+    return filteredExperiences.map((exp, idx) => ({
       id: exp.id,
+      name: exp.company,
+      role: exp.role,
+      team: `${categoryLabel[exp.category] || exp.category} · ${exp.period}`,
       image: exp.image,
-      title: exp.role,
-      caption: `${categoryLabel[exp.category] || exp.category} · ${exp.company} · ${exp.period}`,
-      href: `#/experience/${encodeURIComponent(exp.id)}`,
+      bio: exp.summary,
+      tags: (exp.tools || []).slice(0, 3),
+      tone: toneMap[exp.category] || ((idx % 5) + 1),
     }));
   }, [filteredExperiences]);
+
+  const publicationArcItems = useMemo(() => {
+    const covers = [
+      "/projects/sentiment.webp",
+      "/projects/papan-pasar.webp",
+      "/projects/audit.webp",
+    ];
+    return PUBLICATIONS.map((pub, idx) => ({
+      id: `pub-${idx}`,
+      image: covers[idx % covers.length],
+      title: pub.title,
+      caption: `${pub.badge} · ${pub.venue}`,
+    }));
+  }, []);
 
   if (activeExperience) {
     return (
@@ -848,34 +872,40 @@ export default function App() {
             </div>
           </div>
 
-          {/* Interactive WebGL ArcGallery */}
-          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xl shadow-orange-500/5">
+          {/* Interactive Lanyard Rail (Larger Badges) */}
+          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-background shadow-xl shadow-orange-500/5">
             <Suspense
               fallback={
-                <div className="h-[460px] sm:h-[540px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[520px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
-              <ArcGallery
-                key={`${expFilter}-${darkMode ? "dark" : "light"}`}
-                items={arcExperienceItems}
-                curve={1}
-                split={0.85}
-                parallax={1}
-                ratio={1.48}
-                accent={darkMode ? "#fb923c" : "#ea580c"}
-                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
-                titleWeight={700}
-                captionWeight={500}
-                showArrows
-                stageClassName="h-[430px] sm:h-[520px] lg:h-[560px]"
-                onItemClick={(item) => {
-                  if (item.id) navigateToExperience(item.id);
-                }}
-                cursor={
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
-                    Detail ↗
-                  </span>
+              <TeamLanyardRail
+                key={expFilter}
+                items={lanyardItems}
+                eyebrow={
+                  expFilter === "all"
+                    ? `All Experiences · ${filteredExperiences.length} Badges`
+                    : expFilter === "work"
+                      ? `Work Experience · ${filteredExperiences.length} Badges`
+                      : expFilter === "leadership"
+                        ? `Leadership Experience · ${filteredExperiences.length} Badges`
+                        : expFilter === "volunteer"
+                          ? `Volunteer Experience · ${filteredExperiences.length} Badges`
+                          : `Training · ${filteredExperiences.length} Badges`
                 }
+                heading="Flip any badge to explore the journey."
+                caption="Geser rail atau pakai panah, lalu klik badge untuk langsung flip."
+                detailLabel="Lihat Detail"
+                autoplay={false}
+                labels={{
+                  flip: "Klik atau tekan Enter untuk membalik badge",
+                  back: "Klik Lihat Detail untuk membuka halaman lengkap (Esc untuk kembali)",
+                  show: "Tampilkan",
+                }}
+                onDetailClick={(_, idx) => {
+                  const exp = filteredExperiences[idx];
+                  if (exp) navigateToExperience(exp.id);
+                }}
               />
             </Suspense>
           </div>
@@ -885,18 +915,18 @@ export default function App() {
             {[
               {
                 step: "1",
-                title: "Filter & Jelajahi",
-                desc: "Pilih kategori di atas, lalu gunakan tombol panah kiri/kanan di samping galeri untuk berpindah pengalaman.",
+                title: "Pilih & Geser Badge",
+                desc: "Filter kategori di atas, lalu geser rail atau pakai tombol panah untuk mencari pengalaman.",
               },
               {
                 step: "2",
-                title: "Scroll atau Drag",
-                desc: "Geser layar atau scroll mouse untuk efek lengkung 3D Arc yang halus.",
+                title: "Klik Langsung Flip",
+                desc: "Cukup 1x klik pada badge mana pun agar kartu langsung berbalik ke tengah.",
               },
               {
                 step: "3",
-                title: "Klik untuk Detail",
-                desc: "Klik kartu pengalaman mana pun untuk membuka halaman lengkap berisi metrik, pencapaian, dan galeri foto asli.",
+                title: "Klik Lihat Detail",
+                desc: "Tekan tombol Lihat Detail untuk membuka halaman penuh berisi metrik dan galeri foto asli.",
               },
             ].map((guide) => (
               <div
@@ -1352,28 +1382,48 @@ export default function App() {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {PUBLICATIONS.map((pub) => (
-              <div
-                key={pub.title}
-                className="p-6 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/60">
-                    {pub.badge}
+          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 shadow-xl shadow-orange-500/5">
+            <Suspense
+              fallback={
+                <div className="h-[420px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+              }
+            >
+              <ArcGallery
+                key={`pub-arc-${darkMode ? "dark" : "light"}`}
+                items={publicationArcItems}
+                curve={1}
+                split={0.85}
+                parallax={1}
+                ratio={1.5}
+                accent={darkMode ? "#fb923c" : "#ea580c"}
+                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
+                titleWeight={700}
+                captionWeight={500}
+                showArrows
+                stageClassName="h-[400px] sm:h-[480px] lg:h-[520px]"
+                onItemClick={(_, idx) => {
+                  const pub = PUBLICATIONS[idx];
+                  if (pub) {
+                    openModal(
+                      {
+                        title: pub.title,
+                        subtitle: pub.venue,
+                        impact: pub.badge,
+                        description: pub.summary,
+                        highlights: [pub.summary],
+                        tools: ["Research", "Data Analysis", "Publication"],
+                      },
+                      "project"
+                    );
+                  }
+                }}
+                cursor={
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
+                    Read ↗
                   </span>
-                  <h4 className="mt-3 text-base font-bold text-neutral-950 dark:text-white leading-snug">
-                    {pub.title}
-                  </h4>
-                  <p className="mt-1.5 text-xs font-semibold text-neutral-700 dark:text-orange-400">
-                    {pub.venue}
-                  </p>
-                </div>
-                <p className="mt-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {pub.summary}
-                </p>
-              </div>
-            ))}
+                }
+              />
+            </Suspense>
           </div>
         </div>
 

@@ -63,8 +63,8 @@ export interface TeamLanyardRailProps extends React.ComponentProps<"section"> {
 }
 
 const RATIO = 96 / 62;
-const MAX_W = 124;
-const MIN_RAIL_W = 100;
+const MAX_W = 180;
+const MIN_RAIL_W = 140;
 const EM = 11.2;
 const RAIL_PITCH_MIN = 1.16;
 const RAIL_PITCH_MAX = 1.62;
@@ -774,7 +774,7 @@ export function TeamLanyardRail({
       const carousel = railW < MIN_RAIL_W;
       const W =
         Math.round(
-          (carousel ? clamp(width * 0.3, 96, 118) : railW) * 4
+          (carousel ? clamp(width * 0.44, 138, 174) : railW) * 4
         ) / 4;
       setSize((old) =>
         Math.abs(old.width - width) < 0.5 &&
