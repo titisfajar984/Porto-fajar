@@ -43,7 +43,7 @@ const LampContainer = lazy(() =>
 const StickyServicesStack = lazy(() => import("@/components/ui/sticky-services-stack"));
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
-const DepthCarousel = lazy(() => import("@/components/ui/DepthCarousel"));
+const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
 const MicroSlats = lazy(() => import("@/components/ui/MicroSlats"));
 import {
   PROFILE,
@@ -1336,7 +1336,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Landscape Certifications DepthCarousel */}
+        {/* Landscape Certifications ArcGallery */}
         <div className="max-w-6xl mx-auto mt-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
@@ -1348,31 +1348,38 @@ export default function App() {
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              Geser, drag, atau gunakan tombol panah untuk menelusuri {EDUCATION_ACHIEVEMENTS.certifications.length} sertifikat.
+              Geser, scroll, atau gunakan tombol panah untuk menelusuri {EDUCATION_ACHIEVEMENTS.certifications.length} sertifikat.
             </p>
           </div>
-          <div className="relative h-[340px] sm:h-[400px] w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
+          <div className="rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
             <Suspense
               fallback={
-                <div className="h-full w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[380px] sm:h-[460px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
-              <DepthCarousel
-                items={certificationItems}
-                cardWidth={isMobile ? 280 : 440}
-                cardHeight={isMobile ? 190 : 280}
-                radius={18}
-                depth={isMobile ? 150 : 210}
-                spread={isMobile ? 55 : 95}
-                tilt={20}
-                tiltDirection="right"
-                perspective={1400}
-                visibleCards={4}
-                falloff={0.18}
-                blur={5}
-                autoplay
-                autoplayDelay={3400}
-                loop
+              <ArcGallery
+                key={`cert-arc-${darkMode ? "dark" : "light"}`}
+                items={certificationItems.map((cert, idx) => ({
+                  id: `cert-${idx}`,
+                  image: cert.image,
+                  title: cert.title,
+                  caption: cert.issuer,
+                }))}
+                curve={1}
+                split={0.85}
+                parallax={1}
+                ratio={1.52}
+                accent={darkMode ? "#fb923c" : "#ea580c"}
+                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
+                titleWeight={700}
+                captionWeight={500}
+                showArrows
+                stageClassName="h-[380px] sm:h-[460px] lg:h-[500px]"
+                cursor={
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
+                    View
+                  </span>
+                }
               />
             </Suspense>
           </div>
