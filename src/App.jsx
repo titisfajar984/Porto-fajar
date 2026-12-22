@@ -59,6 +59,7 @@ import {
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [selectedCert, setSelectedCert] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalType, setModalType] = useState(null); // "experience" | "project"
   const [expFilter, setExpFilter] = useState("all");
@@ -179,28 +180,31 @@ export default function App() {
     []
   );
 
-  const certificationItems = useMemo(() => {
-    const covers = [
-      "/projects/audit.webp",
-      "/projects/analytics.webp",
-      "/projects/corporate.webp",
-      "/projects/giro.webp",
-      "/projects/papan-pasar.webp",
-      "/projects/tanicare.webp",
-      "/projects/sentiment.webp",
-      "/projects/tracker.webp",
-      "/projects/invoice.webp",
-    ];
-    return EDUCATION_ACHIEVEMENTS.certifications.map((cert, idx) => {
-      const parts = cert.split(" - ");
-      return {
-        image: covers[idx % covers.length],
-        title: cert,
-        issuer: parts.length > 1 ? parts[parts.length - 1] : "Verified Credential",
-        alt: cert,
-      };
-    });
-  }, []);
+  const certificationItems = useMemo(
+    () => [
+      { image: "/sertifikat-webp/01-bnsp-crm.webp", title: "JSQO - Junior Customer Relationship Management", issuer: "BNSP Certified" },
+      { image: "/sertifikat-webp/02-bangkit-2024.webp", title: "Bangkit Academy 2024 Batch 2 Distinction", issuer: "Google, GoTo, Traveloka" },
+      { image: "/sertifikat-webp/03-dicoding-sql.webp", title: "Belajar Dasar Structured Query Language (SQL)", issuer: "Dicoding Indonesia" },
+      { image: "/sertifikat-webp/04-coursera.webp", title: "Coursera Specialization Certificate", issuer: "Coursera" },
+      { image: "/sertifikat-webp/05-anthropic-ai.webp", title: "AI Fluency: Framework and Foundation", issuer: "Anthropic" },
+      { image: "/sertifikat-webp/06-alibaba-cloud.webp", title: "Alibaba Cloud Certification", issuer: "Alibaba Cloud" },
+      { image: "/sertifikat-webp/07-google-demand-gen.webp", title: "Create and Convert Demand with Demand Gen", issuer: "Google" },
+      { image: "/sertifikat-webp/08-simplilearn-pmp.webp", title: "Project Management 101: PMP Certification Training", issuer: "Simplilearn" },
+      { image: "/sertifikat-webp/09-pm-certificate.webp", title: "Berkarir di Bidang Project Management", issuer: "Microsoft" },
+      { image: "/sertifikat-webp/10-dicoding-git.webp", title: "Belajar Dasar Git dengan GitHub", issuer: "Dicoding Indonesia" },
+      { image: "/sertifikat-webp/11-dicoding-course-237.webp", title: "Memulai Dasar Pemrograman Software", issuer: "Dicoding Indonesia" },
+      { image: "/sertifikat-webp/12-simplilearn-uiux.webp", title: "Introduction to UI/UX Design", issuer: "Simplilearn" },
+      { image: "/sertifikat-webp/13-myskill-hifi.webp", title: "Making Hi-Fi Design in Figma", issuer: "MySkill" },
+      { image: "/sertifikat-webp/14-myskill-prototyping.webp", title: "Prototyping Using Figma", issuer: "MySkill" },
+      { image: "/sertifikat-webp/15-oop-java.webp", title: "Object-Oriented Programming (Java)", issuer: "Academic / Course Certificate" },
+      { image: "/sertifikat-webp/16-toefl-ept.webp", title: "TOEFL / English Proficiency Test (EPT)", issuer: "Language Center" },
+      { image: "/sertifikat-webp/17-certificate-170.webp", title: "Verified Training Certificate", issuer: "Titis Fajar Nurdiansyah" },
+      { image: "/sertifikat-webp/18-skill-academy-1.webp", title: "Skill Academy Certificate I", issuer: "Skill Academy" },
+      { image: "/sertifikat-webp/19-skill-academy-2.webp", title: "Skill Academy Certificate II", issuer: "Skill Academy" },
+      { image: "/sertifikat-webp/20-ziilearn-hicks.webp", title: "Hick's Law & UX Fundamentals", issuer: "Ziilearn" },
+    ],
+    []
+  );
 
   const hallOfFameImages = useMemo(
     () => [
@@ -1348,7 +1352,7 @@ export default function App() {
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              Geser, scroll, atau gunakan tombol panah untuk menelusuri {EDUCATION_ACHIEVEMENTS.certifications.length} sertifikat.
+              Geser, scroll, atau gunakan tombol panah untuk menelusuri {certificationItems.length} sertifikat. Klik untuk memperbesar.
             </p>
           </div>
           <div className="rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
@@ -1368,16 +1372,20 @@ export default function App() {
                 curve={1}
                 split={0.85}
                 parallax={1}
-                ratio={1.52}
+                ratio={1.45}
                 accent={darkMode ? "#fb923c" : "#ea580c"}
                 ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
                 titleWeight={700}
                 captionWeight={500}
                 showArrows
-                stageClassName="h-[380px] sm:h-[460px] lg:h-[500px]"
+                stageClassName="h-[420px] sm:h-[500px] lg:h-[540px]"
+                onItemClick={(_, idx) => {
+                  const cert = certificationItems[idx];
+                  if (cert) setSelectedCert(cert);
+                }}
                 cursor={
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
-                    View
+                    Zoom ↗
                   </span>
                 }
               />
@@ -1601,6 +1609,45 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Certificate Popup Lightbox */}
+      {selectedCert && (
+        <div
+          onClick={() => setSelectedCert(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-4xl w-full rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                  {selectedCert.issuer}
+                </p>
+                <h4 className="text-sm sm:text-lg font-bold text-neutral-950 dark:text-white leading-snug">
+                  {selectedCert.title}
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                aria-label="Tutup sertifikat"
+                className="shrink-0 flex size-9 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-white hover:bg-orange-500 hover:text-neutral-950 font-bold transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="p-4 sm:p-6 bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center">
+              <img
+                src={selectedCert.image}
+                alt={selectedCert.title}
+                className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Detail Modal for Experience & Projects */}
       <Suspense fallback={null}>
