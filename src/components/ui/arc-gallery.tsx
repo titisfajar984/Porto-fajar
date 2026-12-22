@@ -244,38 +244,44 @@ export function ArcGallery({
       c.width = cw;
       c.height = ch;
       const g = c.getContext("2d")!;
+      const top = 0;
+      const ih = size.img * dpr;
       const name = size.name * dpr;
+      const maxTextW = cw - 4;
+      let y = top + ih + name * 0.72;
+
+      // Wrap full title below the photo without truncating
       g.font = `${titleWeight} ${name}px ${family}`;
       g.fillStyle = accent;
       g.textBaseline = "top";
-      // Truncate long title smoothly so it never clips awkwardly
-      let titleText = it.title;
-      const maxTitleW = cw - 4;
-      while (titleText.length > 3 && g.measureText(titleText).width > maxTitleW) {
-        titleText = titleText.slice(0, -2) + "…";
+      let titleLine = "";
+      for (const word of it.title.split(" ")) {
+        const test = titleLine ? `${titleLine} ${word}` : word;
+        if (g.measureText(test).width > maxTextW && titleLine) {
+          g.fillText(titleLine, 0, y);
+          titleLine = word;
+          y += name * 1.28;
+        } else titleLine = test;
       }
-      g.fillText(titleText, 0, 0);
+      if (titleLine) {
+        g.fillText(titleLine, 0, y);
+        y += name * 1.38;
+      }
 
-      const top = size.top * dpr;
-      const ih = size.img * dpr;
       if (it.caption) {
         const fsz = size.cap * dpr;
         g.font = `${captionWeight} ${fsz}px ${family}`;
         g.fillStyle = ink;
         let line = "";
-        let y = top + ih + fsz * 0.9;
-        let lines = 0;
         for (const word of it.caption.split(" ")) {
           const test = line ? `${line} ${word}` : word;
-          if (g.measureText(test).width > size.wrap * dpr && line) {
+          if (g.measureText(test).width > maxTextW && line) {
             g.fillText(line, 0, y);
             line = word;
-            y += fsz * 1.35;
-            lines++;
-            if (lines >= 2) break;
+            y += fsz * 1.32;
           } else line = test;
         }
-        if (line && lines < 3) g.fillText(line, 0, y);
+        if (line) g.fillText(line, 0, y);
       }
       gl.bindTexture(gl.TEXTURE_2D, textures[i]);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -299,13 +305,13 @@ export function ArcGallery({
         ? Math.min(W * 0.78, 340)
         : upright
           ? Math.min(W * 0.58, 480)
-          : Math.min(W * 0.34, 480, (H * 0.68) / (0.048 * 1.6 + 1 / ratio + 0.036 * 4.2));
-      const name = Math.max(w * 0.048, 15);
-      const cap = Math.max(w * 0.034, 12.5);
-      const wrap = phone ? w * 0.94 : w * 0.88;
-      const top = name * 1.6;
+          : Math.min(W * 0.34, 480, (H * 0.62) / (1 / ratio + 0.044 * 4.5 + 0.032 * 2.5));
+      const name = Math.max(w * 0.044, 14.5);
+      const cap = Math.max(w * 0.032, 12.5);
+      const wrap = w * 0.96;
+      const top = 0;
       const img = w / ratio;
-      size = { w, h: top + img + cap * (0.9 + 1.35 * 2.6), img, top, name, cap, wrap };
+      size = { w, h: img + name * 4.5 + cap * 2.5, img, top, name, cap, wrap };
       gap = phone ? 14 : upright ? 18 : 24;
       paintAll();
     };
