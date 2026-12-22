@@ -1355,10 +1355,10 @@ export default function App() {
               Geser, scroll, atau gunakan tombol panah untuk menelusuri {certificationItems.length} sertifikat. Klik untuk memperbesar.
             </p>
           </div>
-          <div className="rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
+          <div className="rounded-[2rem] border-2 border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
             <Suspense
               fallback={
-                <div className="h-[380px] sm:h-[460px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[340px] sm:h-[400px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
               }
             >
               <ArcGallery
@@ -1371,14 +1371,14 @@ export default function App() {
                 }))}
                 curve={1}
                 split={0.85}
-                parallax={1}
-                ratio={1.45}
+                parallax={0.45}
+                ratio={1.42}
                 accent={darkMode ? "#fb923c" : "#ea580c"}
                 ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
                 titleWeight={700}
                 captionWeight={500}
                 showArrows
-                stageClassName="h-[420px] sm:h-[500px] lg:h-[540px]"
+                stageClassName="h-[350px] sm:h-[410px] lg:h-[440px]"
                 onItemClick={(_, idx) => {
                   const cert = certificationItems[idx];
                   if (cert) setSelectedCert(cert);

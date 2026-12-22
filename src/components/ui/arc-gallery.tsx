@@ -87,7 +87,7 @@ out vec4 o;
 vec2 photoUv(vec2 local) {
   float rect = uImg.z / uImg.w;
   vec2 fit = rect > uPhotoAspect ? vec2(1.0, uPhotoAspect / rect) : vec2(rect / uPhotoAspect, 1.0);
-  fit /= 1.38;
+  fit /= 1.06;
   return (local - 0.5) * fit + 0.5 + vec2(uPar * (1.0 - fit.x) * 0.5, 0.0);
 }
 
