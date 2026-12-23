@@ -29,11 +29,11 @@
     --muted-foreground: #525252;
     --border: #e5e5e5;
     --ring: #f97316;
-    --chart-1: #ea580c;
-    --chart-2: #171717;
-    --chart-3: #f97316;
-    --chart-4: #404040;
-    --chart-5: #c2410c;
+    --chart-1: #ea580c; /* Work - Orange */
+    --chart-2: #2563eb; /* Leadership - Blue */
+    --chart-3: #059669; /* Volunteer - Green */
+    --chart-4: #7c3aed; /* Training - Purple */
+    --chart-5: #d97706; /* Fallback - Amber */
   }
 
   .dark {
@@ -45,11 +45,11 @@
     --muted-foreground: #a3a3a3;
     --border: #262626;
     --ring: #fb923c;
-    --chart-1: #f97316;
-    --chart-2: #525252;
-    --chart-3: #fb923c;
-    --chart-4: #404040;
-    --chart-5: #ea580c;
+    --chart-1: #f97316; /* Work - Orange */
+    --chart-2: #3b82f6; /* Leadership - Blue */
+    --chart-3: #10b981; /* Volunteer - Green */
+    --chart-4: #a855f7; /* Training - Purple */
+    --chart-5: #f59e0b; /* Fallback - Amber */
   }
 
   body {

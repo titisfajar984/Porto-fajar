@@ -498,10 +498,29 @@ const BadgeFaces = React.memo(function BadgeFaces({
   const links = (item.links ?? []).slice(0, 3);
   return (
     <>
+      {/* Translucent Clear Plastic ID Card Case Frame */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-[0.38em] -top-[0.65em] -bottom-[0.42em] rounded-[1.15em] border border-white/70 bg-gradient-to-b from-white/55 via-neutral-200/35 to-white/45 dark:border-white/25 dark:from-white/18 dark:via-neutral-500/15 dark:to-white/12 backdrop-blur-[2px]"
+        style={{
+          transform: "translateZ(0px)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(0,0,0,0.12), inset 0 0 0 1px rgba(255,255,255,0.35), 0 8px 20px -6px rgba(0,0,0,0.18)",
+        }}
+      >
+        {/* Top slot hole in the clear PVC holder */}
+        <span
+          className="absolute left-1/2 top-[0.32em] block h-[0.48em] w-[2.85em] -translate-x-1/2 rounded-full border border-black/15 bg-background/95 dark:border-white/20"
+          style={{
+            boxShadow:
+              "inset 0 1px 2px rgba(0,0,0,0.32), 0 1px 0 rgba(255,255,255,0.45)",
+          }}
+        />
+      </span>
       <span
         data-face="front"
         className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-card px-[0.8em] pb-[0.7em] text-card-foreground [backface-visibility:hidden]"
-        style={{ transform: "translateZ(1px)" }}
+        style={{ transform: "translateZ(1.5px)" }}
       >
         <Band tone={tone} tall />
         <Hole />

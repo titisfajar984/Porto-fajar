@@ -275,10 +275,10 @@ export default function App() {
       training: "Training",
     };
     const toneMap = {
-      work: 1,
-      leadership: 3,
-      volunteer: 5,
-      training: 2,
+      work: 1, // Orange
+      leadership: 2, // Blue
+      volunteer: 3, // Green
+      training: 4, // Purple
     };
     return filteredExperiences.map((exp, idx) => ({
       id: exp.id,
