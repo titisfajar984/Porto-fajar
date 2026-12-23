@@ -48,7 +48,9 @@ export default function ExperienceDetailPage({
   allExperiences = [],
   onBack,
   onSelectExperience,
+  lang = "en",
 }) {
+  const isID = lang === "id";
   const [lightboxSrc, setLightboxSrc] = useState(null);
   const galleryPhotos = EXPERIENCE_GALLERY[exp.id] || [];
   const currentIdx = allExperiences.findIndex((e) => e.id === exp.id);
@@ -75,7 +77,7 @@ export default function ExperienceDetailPage({
             className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Kembali ke Experience</span>
+            <span>{isID ? "Kembali ke Experience" : "Back to Experience"}</span>
           </button>
 
           <div className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-2">
@@ -169,7 +171,7 @@ export default function ExperienceDetailPage({
         {exp.highlights && exp.highlights.length > 0 && (
           <section className="rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 mb-8 shadow-sm">
             <h2 className="text-lg sm:text-xl font-bold text-neutral-950 dark:text-white mb-5">
-              Tanggung Jawab &amp; Pencapaian Utama
+              {isID ? "Tanggung Jawab & Pencapaian Utama" : "Key Responsibilities & Achievements"}
             </h2>
             <ul className="space-y-4">
               {exp.highlights.map((item, idx) => (
@@ -211,10 +213,10 @@ export default function ExperienceDetailPage({
             <div className="flex items-center justify-between gap-2 mb-4">
               <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 flex items-center gap-2">
                 <FolderOpen className="w-4 h-4" />
-                <span>Galeri Dokumentasi ({galleryPhotos.length} Foto)</span>
+                <span>{isID ? "Galeri Dokumentasi" : "Documentation Gallery"} ({galleryPhotos.length} {isID ? "Foto" : "Photos"})</span>
               </h2>
               <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                Klik foto untuk memperbesar
+                {isID ? "Klik foto untuk memperbesar" : "Click any photo to enlarge"}
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -290,7 +292,7 @@ export default function ExperienceDetailPage({
             >
               <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
-                <span>Pengalaman Sebelumnya</span>
+                <span>{isID ? "Pengalaman Sebelumnya" : "Previous Experience"}</span>
               </div>
               <div className="mt-1.5 text-sm sm:text-base font-bold text-neutral-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-1">
                 {prevExp.role}
@@ -310,7 +312,7 @@ export default function ExperienceDetailPage({
               className="group cursor-pointer rounded-2xl p-5 text-right bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-orange-500 transition-all"
             >
               <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 flex items-center justify-end gap-1.5">
-                <span>Pengalaman Berikutnya</span>
+                <span>{isID ? "Pengalaman Berikutnya" : "Next Experience"}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <div className="mt-1.5 text-sm sm:text-base font-bold text-neutral-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-1">

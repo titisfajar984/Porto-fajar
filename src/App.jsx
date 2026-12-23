@@ -59,6 +59,8 @@ import {
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(false);
+  const [lang, setLang] = useState("en");
+  const isID = lang === "id";
   const [selectedCert, setSelectedCert] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalType, setModalType] = useState(null); // "experience" | "project"
@@ -319,11 +321,11 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 overflow-x-clip">
-          <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+          <Navbar darkMode={darkMode} setDarkMode={setDarkMode} lang={lang} setLang={setLang} />
           <Suspense
             fallback={
               <div className="min-h-screen pt-32 px-6 text-center text-sm text-neutral-500">
-                Memuat halaman pengalaman...
+                {isID ? "Memuat halaman pengalaman..." : "Loading experience details..."}
               </div>
             }
           >
@@ -332,6 +334,7 @@ export default function App() {
               allExperiences={EXPERIENCES}
               onBack={navigateBackToExperience}
               onSelectExperience={navigateToExperience}
+              lang={lang}
             />
           </Suspense>
         </div>
@@ -342,7 +345,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 overflow-x-clip">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} lang={lang} setLang={setLang} />
 
       {/* ================= HERO SECTION ================= */}
       <section
@@ -761,7 +764,9 @@ export default function App() {
               Featured Projects
             </h2>
             <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-              Arahkan kursor untuk efek kaca interaktif dan pratinjau dokumen, lalu klik folder atau judul proyek untuk langsung membuka detail studi kasus.
+              {isID
+                ? "Arahkan kursor untuk efek kaca interaktif dan pratinjau dokumen, lalu klik folder atau judul proyek untuk langsung membuka detail studi kasus."
+                : "Hover for the interactive glass preview, then click any folder or project title to open the full case study details."}
             </p>
           </div>
 
@@ -858,7 +863,9 @@ export default function App() {
                 </span>
               </h2>
               <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                Pilih kategori pengalaman di bawah, geser galeri (drag / scroll / tombol panah), lalu klik kartu untuk membuka halaman detail lengkap.
+                {isID
+                  ? "Pilih kategori pengalaman di bawah, geser galeri atau klik badge lanyard untuk membalik kartu dan membuka detail lengkap."
+                  : "Filter by category below, then click any lanyard badge to flip it and open the full experience page."}
               </p>
             </div>
 
@@ -908,15 +915,27 @@ export default function App() {
                           ? `Volunteer Experience · ${filteredExperiences.length} Badges`
                           : `Training · ${filteredExperiences.length} Badges`
                 }
-                heading="Flip any badge to explore the journey."
-                caption="Geser rail atau pakai panah, lalu klik badge untuk langsung flip."
-                detailLabel="Lihat Detail"
+                heading={isID ? "Balik badge mana pun untuk jelajahi perjalanan." : "Flip any badge to explore the journey."}
+                caption={
+                  isID
+                    ? "Geser rail atau pakai panah, lalu klik badge untuk langsung flip."
+                    : "Swipe the rail or use the arrows, then click any badge to flip."
+                }
+                detailLabel={isID ? "Lihat Detail" : "View Details"}
                 autoplay={false}
-                labels={{
-                  flip: "Klik atau tekan Enter untuk membalik badge",
-                  back: "Klik Lihat Detail untuk membuka halaman lengkap (Esc untuk kembali)",
-                  show: "Tampilkan",
-                }}
+                labels={
+                  isID
+                    ? {
+                        flip: "Klik atau tekan Enter untuk membalik badge",
+                        back: "Klik Lihat Detail untuk membuka halaman lengkap (Esc untuk kembali)",
+                        show: "Tampilkan",
+                      }
+                    : {
+                        flip: "Click or press Enter to flip the badge",
+                        back: "Click View Details to open the full page (Esc to flip back)",
+                        show: "Show",
+                      }
+                }
                 onDetailClick={(_, idx) => {
                   const exp = filteredExperiences[idx];
                   if (exp) navigateToExperience(exp.id);
@@ -927,23 +946,42 @@ export default function App() {
 
           {/* Simple How-to-Use Guide */}
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              {
-                step: "1",
-                title: "Pilih & Geser Badge",
-                desc: "Filter kategori di atas, lalu geser rail atau pakai tombol panah untuk mencari pengalaman.",
-              },
-              {
-                step: "2",
-                title: "Klik Langsung Flip",
-                desc: "Cukup 1x klik pada badge mana pun agar kartu langsung berbalik ke tengah.",
-              },
-              {
-                step: "3",
-                title: "Klik Lihat Detail",
-                desc: "Tekan tombol Lihat Detail untuk membuka halaman penuh berisi metrik dan galeri foto asli.",
-              },
-            ].map((guide) => (
+            {(isID
+              ? [
+                  {
+                    step: "1",
+                    title: "Pilih & Geser Badge",
+                    desc: "Filter kategori di atas, lalu geser rail atau pakai tombol panah untuk mencari pengalaman.",
+                  },
+                  {
+                    step: "2",
+                    title: "Klik Langsung Flip",
+                    desc: "Cukup 1x klik pada badge mana pun agar kartu langsung berbalik ke tengah.",
+                  },
+                  {
+                    step: "3",
+                    title: "Klik Lihat Detail",
+                    desc: "Tekan tombol Lihat Detail untuk membuka halaman penuh berisi metrik dan galeri foto asli.",
+                  },
+                ]
+              : [
+                  {
+                    step: "1",
+                    title: "Filter & Browse Badges",
+                    desc: "Pick a category above, then swipe the rail or use the arrow buttons to browse experiences.",
+                  },
+                  {
+                    step: "2",
+                    title: "One-Click Flip",
+                    desc: "Click any badge once to center and flip it to reveal the summary.",
+                  },
+                  {
+                    step: "3",
+                    title: "Open Full Page",
+                    desc: "Press View Details to open the dedicated page with metrics and real photo gallery.",
+                  },
+                ]
+            ).map((guide) => (
               <div
                 key={guide.step}
                 className="flex items-start gap-3 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/80 px-4 py-3.5 shadow-sm"
@@ -976,7 +1014,9 @@ export default function App() {
               Education, Honors &amp; Certifications
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-              Arahkan kursor untuk efek 3D mengambang, lalu klik kartu untuk membuka detail lengkap.
+              {isID
+                ? "Arahkan kursor untuk efek 3D mengambang, lalu klik kartu untuk membuka detail lengkap."
+                : "Hover for the floating 3D tilt effect, then click any card to inspect full details."}
             </p>
           </div>
 
@@ -1352,7 +1392,9 @@ export default function App() {
               </h3>
             </div>
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              Geser, scroll, atau gunakan tombol panah untuk menelusuri {certificationItems.length} sertifikat. Klik untuk memperbesar.
+              {isID
+                ? `Geser, scroll, atau gunakan tombol panah untuk menelusuri ${certificationItems.length} sertifikat. Klik untuk memperbesar.`
+                : `Swipe, scroll, or use the arrows to browse ${certificationItems.length} certificates. Click any card to zoom.`}
             </p>
           </div>
           <div className="rounded-[2rem] border-2 border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
@@ -1497,7 +1539,9 @@ export default function App() {
                     ))}
                   </div>
                   <p className="max-w-lg text-balance text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-                    Kumpulan momen perjalanan karier, perkuliahan, proyek data, dan aktivitas komunitas dari waktu ke waktu.
+                    {isID
+                      ? "Kumpulan momen perjalanan karier, perkuliahan, proyek data, dan aktivitas komunitas dari waktu ke waktu."
+                      : "A curated archive of career milestones, university life, data projects, and community moments."}
                   </p>
                 </div>
               </div>

@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 
-export default function Navbar({ darkMode, setDarkMode }) {
+export default function Navbar({ darkMode, setDarkMode, lang = "en", setLang }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isID = lang === "id";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -14,11 +15,11 @@ export default function Navbar({ darkMode, setDarkMode }) {
   }, []);
 
   const navLinks = [
-    { label: "About", href: "#about" },
+    { label: isID ? "Tentang" : "About", href: "#about" },
     { label: "Showcase", href: "#showcase" },
-    { label: "Works", href: "#works" },
-    { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
+    { label: isID ? "Proyek" : "Works", href: "#works" },
+    { label: isID ? "Pengalaman" : "Experience", href: "#experience" },
+    { label: isID ? "Pendidikan" : "Education", href: "#education" },
   ];
 
   return (
@@ -54,7 +55,38 @@ export default function Navbar({ darkMode, setDarkMode }) {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          {setLang && (
+            <div
+              role="group"
+              aria-label="Language switch"
+              className="inline-flex items-center rounded-full bg-neutral-100/90 dark:bg-neutral-900/90 p-0.5 border border-neutral-200/80 dark:border-neutral-800 text-[11px] font-bold"
+            >
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  !isID
+                    ? "bg-orange-500 text-neutral-950 shadow-sm"
+                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("id")}
+                className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  isID
+                    ? "bg-orange-500 text-neutral-950 shadow-sm"
+                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                }`}
+              >
+                ID
+              </button>
+            </div>
+          )}
+
           <button
             onClick={() => setDarkMode(!darkMode)}
             aria-label="Toggle Night Mode"
@@ -67,7 +99,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             href="#contact"
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-orange-500 to-neutral-900 hover:from-orange-500 hover:to-orange-600 shadow-md shadow-orange-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span>Let&apos;s Talk</span>
+            <span>{isID ? "Hubungi" : "Let's Talk"}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
