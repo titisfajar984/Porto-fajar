@@ -32,7 +32,7 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 
 const DetailModal = lazy(() => import("./components/DetailModal"));
 const ExperienceDetailPage = lazy(() => import("./components/ExperienceDetailPage"));
-const GlassFolder = lazy(() => import("@/components/ui/glass-folder-cards"));
+const CollapsingCards = lazy(() => import("@/components/ui/cue-collapsing-cards-accordion"));
 const PerspectiveTunnelHero = lazy(() => import("@/components/ui/perspective-tunnel-hero"));
 const BackgroundCubesGrid = lazy(() =>
   import("@/components/ui/background-cubes-grid").then((m) => ({ default: m.BackgroundCubesGrid }))
@@ -741,110 +741,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* ================= SELECTED WORKS ================= */}
-      <section
-        id="works"
-        className="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 text-neutral-900 dark:text-orange-200 opacity-[0.07] dark:opacity-[0.08]"
-          style={{
-            backgroundImage:
-              "radial-gradient(currentColor 1.1px, transparent 1.4px)",
-            backgroundSize: "22px 22px",
-          }}
-        />
-        <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16">
-            <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
-              Selected Works
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
-              Featured Projects
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-              {isID
-                ? "Arahkan kursor untuk efek kaca interaktif dan pratinjau dokumen, lalu klik folder atau judul proyek untuk langsung membuka detail studi kasus."
-                : "Hover for the interactive glass preview, then click any folder or project title to open the full case study details."}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-16 items-end justify-items-center pt-4">
-            <Suspense fallback={null}>
-            {SELECTED_WORKS.map((project, idx) => (
-              <div
-                key={project.id}
-                className="flex flex-col items-center w-full max-w-[350px]"
-              >
-                <GlassFolder
-                  label={project.folderLabel || project.title}
-                  meta={project.folderMeta || project.impact}
-                  tone={darkMode ? "dark" : "light"}
-                  image={project.image}
-                  seed={project.seed ?? idx + 3}
-                  files={project.files}
-                  action="more"
-                  open={false}
-                  onOpenChange={() => openModal(project, "project")}
-                  labelPlacement={
-                    idx % 3 === 1
-                      ? "top-left"
-                      : idx % 3 === 2
-                        ? "top-right"
-                        : "bottom-left"
-                  }
-                  width={folderWidth}
-                  appearDelay={(idx % 3) * 120}
-                  onFileSelect={() => openModal(project, "project")}
-                  menu={[
-                    {
-                      label: "Inspect Case Study",
-                      onSelect: () => openModal(project, "project"),
-                    },
-                    {
-                      label: "View Impact & Tools",
-                      onSelect: () => openModal(project, "project"),
-                    },
-                  ]}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => openModal(project, "project")}
-                  className="group mt-5 w-full text-center px-3 py-2 rounded-2xl hover:bg-white/85 dark:hover:bg-neutral-900/75 transition-colors cursor-pointer"
-                >
-                  <div className="inline-flex items-center justify-center gap-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-neutral-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors leading-snug">
-                      {project.title}
-                    </h3>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 text-neutral-400 group-hover:text-orange-600 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                  <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
-                    {project.subtitle}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap justify-center gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/90 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 group-hover:border-orange-300 dark:group-hover:border-orange-700 group-hover:text-orange-600 dark:group-hover:text-orange-300 transition-colors"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </button>
-              </div>
-            ))}
-            </Suspense>
-          </div>
-
-          <p className="mt-14 text-center font-mono text-[11px] tracking-[0.18em] text-neutral-500 dark:text-neutral-400 uppercase">
-            Hover to lean &amp; preview · Click folder to open details
-          </p>
-        </div>
-      </section>
-
       {/* ================= INTERACTIVE EXPERIENCE SECTION ================= */}
       <section
         id="experience"
@@ -1000,6 +896,61 @@ export default function App() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ================= SELECTED WORKS ================= */}
+      <section
+        id="works"
+        className="relative py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 text-neutral-900 dark:text-orange-200 opacity-[0.06] dark:opacity-[0.08]"
+          style={{
+            backgroundImage:
+              "radial-gradient(currentColor 1.1px, transparent 1.4px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="text-center mb-10 sm:mb-12">
+            <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+              Selected Works
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
+              Featured Projects
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+              {isID
+                ? "Arahkan kursor atau klik kartu untuk memperbesar, lalu tekan tombol Detail untuk membuka studi kasus lengkap."
+                : "Hover or click any card to expand it, then press View to open the full case study."}
+            </p>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="h-[460px] w-full rounded-3xl bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+            }
+          >
+            <CollapsingCards
+              ctaLabel={isID ? "Detail" : "View"}
+              items={SELECTED_WORKS.map((project, idx) => ({
+                idx: idx + 1,
+                wordmark: project.folderLabel || project.title.split(" ")[0],
+                title: project.title,
+                subtitle: project.folderMeta || project.impact,
+                img: project.image,
+                onSelect: () => openModal(project, "project"),
+              }))}
+            />
+          </Suspense>
+
+          <p className="mt-8 text-center font-mono text-[11px] tracking-[0.16em] text-neutral-500 dark:text-neutral-400 uppercase">
+            {isID
+              ? "Hover atau klik untuk membuka kartu · Tekan Detail untuk studi kasus"
+              : "Hover or click to expand · Press View for full case study"}
+          </p>
         </div>
       </section>
 
