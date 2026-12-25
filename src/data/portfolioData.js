@@ -86,6 +86,30 @@ export const PROCESS_STEPS = [
 
 export const SELECTED_WORKS = [
   {
+    id: "fast-search",
+    title: "Fast Search - Instant Local & Web Search Tool",
+    folderLabel: "Fast Search",
+    folderMeta: "Open Source · GitHub",
+    subtitle: "github.com/titisfajar984/fast-search",
+    tags: ["Search", "Performance", "GitHub"],
+    impact: "Open Source Project",
+    image: "/projects/analytics.webp",
+    seed: 3,
+    github: "https://github.com/titisfajar984/fast-search",
+    files: [
+      { name: "README.md", meta: "GitHub Repository", image: "/projects/analytics.webp" },
+      { name: "Source Code", meta: "titisfajar984/fast-search", art: "dusk" },
+    ],
+    gradient: "from-orange-500/20 via-amber-500/20 to-neutral-900/20",
+    description:
+      "Proyek open-source Fast Search yang dikembangkan untuk mempercepat pencarian dan akses informasi secara instan dengan arsitektur ringan dan responsif.",
+    highlights: [
+      "Tersedia di repository GitHub: https://github.com/titisfajar984/fast-search",
+      "Dirancang fokus pada kecepatan pencarian, efisiensi, dan pengalaman pengguna yang ringkas.",
+    ],
+    tools: ["GitHub", "JavaScript", "Search Optimization"],
+  },
+  {
     id: "giro-dashboard",
     title: "Giro Balance & Interest Return Dashboard",
     folderLabel: "Pelindo Treasury",

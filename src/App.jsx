@@ -33,6 +33,7 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 const DetailModal = lazy(() => import("./components/DetailModal"));
 const ExperienceDetailPage = lazy(() => import("./components/ExperienceDetailPage"));
 const CollapsingCards = lazy(() => import("@/components/ui/cue-collapsing-cards-accordion"));
+const ParallaxComponent = lazy(() => import("@/components/ui/parallax-scrolling"));
 const PerspectiveTunnelHero = lazy(() => import("@/components/ui/perspective-tunnel-hero"));
 const BackgroundCubesGrid = lazy(() =>
   import("@/components/ui/background-cubes-grid").then((m) => ({ default: m.BackgroundCubesGrid }))
@@ -739,6 +740,16 @@ export default function App() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ================= OSMSO PARALLAX SCROLLING DIVIDER ================= */}
+      <section aria-label="Parallax Transition" className="px-5 sm:px-8 lg:px-12 bg-neutral-950">
+        <Suspense fallback={<div className="h-[420px] w-full bg-neutral-950" />}>
+          <ParallaxComponent
+            title={isID ? "Data Jadi Dampak" : "Data Into Impact"}
+            subtitle={isID ? "Scroll untuk efek kedalaman parallax" : "Scroll to experience layered depth"}
+          />
+        </Suspense>
       </section>
 
       {/* ================= INTERACTIVE EXPERIENCE SECTION ================= */}
