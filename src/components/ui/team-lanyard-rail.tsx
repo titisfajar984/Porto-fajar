@@ -611,7 +611,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         {hasDetail ? (
           <span
             aria-hidden="true"
-            className="absolute bottom-[0.9em] left-[0.8em] inline-flex items-center gap-[0.3em] rounded-full bg-orange-500 px-[0.75em] py-[0.35em] text-[0.64em] font-bold text-neutral-950 shadow-sm transition-opacity duration-150 motion-reduce:transition-none"
+            className="absolute bottom-[0.9em] left-[0.8em] inline-flex items-center gap-[0.3em] rounded-full bg-blue-600 px-[0.75em] py-[0.35em] text-[0.64em] font-bold text-white shadow-sm transition-opacity duration-150 motion-reduce:transition-none"
             style={{ opacity: "var(--drawn, 1)" }}
           >
             {detailLabel || "Lihat Detail"}
@@ -1974,7 +1974,7 @@ export function TeamLanyardRail({
                             onDetailClick(item, i);
                           }}
                           onFocus={stop}
-                          className="pointer-events-auto absolute bottom-[0.9em] left-[0.8em] inline-flex cursor-pointer items-center gap-[0.3em] rounded-full bg-orange-500 px-[0.75em] py-[0.35em] text-[0.64em] font-bold text-neutral-950 shadow-sm outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring"
+                          className="pointer-events-auto absolute bottom-[0.9em] left-[0.8em] inline-flex cursor-pointer items-center gap-[0.3em] rounded-full bg-blue-600 px-[0.75em] py-[0.35em] text-[0.64em] font-bold text-white shadow-sm outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {detailLabel}
                         </button>
@@ -2029,7 +2029,7 @@ export function TeamLanyardRail({
             type="button"
             aria-label="Previous badge"
             onClick={() => stepCarousel(-1)}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-neutral-950"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
@@ -2048,7 +2048,7 @@ export function TeamLanyardRail({
                 }}
                 className={`h-1.5 cursor-pointer rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${
                   centerIndex === i
-                    ? "w-6 bg-orange-500"
+                    ? "w-6 bg-blue-500"
                     : "w-1.5 bg-foreground/25 hover:bg-foreground/45"
                 }`}
               />
@@ -2058,7 +2058,7 @@ export function TeamLanyardRail({
             type="button"
             aria-label="Next badge"
             onClick={() => stepCarousel(1)}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-neutral-950"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm transition-colors hover:border-blue-500 hover:bg-blue-600 hover:text-white"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
               <path d="M9 18l6-6-6-6" />
@@ -2079,7 +2079,7 @@ export function TeamLanyardRail({
           <button
             type="button"
             onClick={() => onDetailClick(person, current)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-neutral-950 shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.03] hover:bg-orange-400 active:scale-[0.98]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-all hover:scale-[1.03] hover:bg-blue-500 active:scale-[0.98]"
           >
             <span>{detailLabel}</span>
             <span aria-hidden="true">&#8599;</span>

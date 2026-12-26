@@ -40,7 +40,8 @@ const BackgroundCubesGrid = lazy(() =>
 const LampContainer = lazy(() =>
   import("@/components/ui/lamp").then((m) => ({ default: m.LampContainer }))
 );
-const StickyServicesStack = lazy(() => import("@/components/ui/sticky-services-stack"));
+const StackingCards = lazy(() => import("@/components/ui/stacking-cards"));
+const GooeyCursorTrail = lazy(() => import("@/components/ui/gooey-cursor-trail"));
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
@@ -58,7 +59,7 @@ import {
 } from "./data/portfolioData";
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
   const [lang, setLang] = useState("en");
   const isID = lang === "id";
   const [selectedCert, setSelectedCert] = useState(null);
@@ -292,39 +293,17 @@ export default function App() {
     }));
   }, [filteredExperiences]);
 
-  const publicationStackItems = useMemo(() => {
-    const covers = [
-      "/projects/sentiment.webp",
-      "/projects/papan-pasar.webp",
-      "/projects/audit.webp",
-    ];
-    return PUBLICATIONS.map((pub, idx) => ({
-      id: `pub-${idx}`,
-      indexLabel: String(idx + 1),
-      category: `(${pub.badge})`,
-      headline: pub.title,
-      description: `${pub.venue} - ${pub.summary}`,
-      customPreview: (
-        <div className="relative aspect-[16/9] w-full max-w-[360px] overflow-hidden rounded-2xl border border-neutral-200/70 dark:border-white/15 bg-neutral-900 shadow-lg">
-          <img
-            src={covers[idx % covers.length]}
-            alt={pub.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      ),
-    }));
-  }, []);
-
   if (activeExperience) {
     return (
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 overflow-x-clip">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#05070c] text-slate-950 dark:text-slate-50 transition-colors duration-300 overflow-x-clip">
+          <Suspense fallback={null}>
+            <GooeyCursorTrail color1="#3b82f6" color2="#06b6d4" />
+          </Suspense>
           <Navbar darkMode={darkMode} setDarkMode={setDarkMode} lang={lang} setLang={setLang} />
           <Suspense
             fallback={
-              <div className="min-h-screen pt-32 px-6 text-center text-sm text-neutral-500">
+              <div className="min-h-screen pt-32 px-6 text-center text-sm text-slate-500">
                 {isID ? "Memuat halaman pengalaman..." : "Loading experience details..."}
               </div>
             }
@@ -344,7 +323,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 overflow-x-clip">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#05070c] text-slate-950 dark:text-slate-50 transition-colors duration-300 overflow-x-clip">
+      <Suspense fallback={null}>
+        <GooeyCursorTrail color1="#3b82f6" color2="#06b6d4" />
+      </Suspense>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} lang={lang} setLang={setLang} />
 
       {/* ================= HERO SECTION ================= */}
@@ -359,9 +341,9 @@ export default function App() {
               key="cubes-dark"
               variant="perspective"
               className="-z-10"
-              baseColor="#1c1c21"
-              waveColor="#ff6a2b"
-              backgroundColor="#0a0a0a"
+              baseColor="#0f172a"
+              waveColor="#3b82f6"
+              backgroundColor="#05070c"
               glow={0.95}
             />
           ) : (
@@ -369,26 +351,26 @@ export default function App() {
               key="cubes-light"
               variant="isometric"
               className="-z-10"
-              topColor="#fafaf9"
-              leftColor="#efeae6"
-              rightColor="#e2dad3"
-              glowColor="#f97316"
+              topColor="#f8fafc"
+              leftColor="#e2e8f0"
+              rightColor="#cbd5e1"
+              glowColor="#2563eb"
               glow={0.6}
             />
           )}
         </Suspense>
 
-        {/* Subtle Atmospheric Orange Radial Glow with Scroll Parallax */}
+        {/* Subtle Atmospheric Electric Blue Radial Glow with Scroll Parallax */}
         <motion.div
           style={{ y: glowY, scale: glowScale }}
           aria-hidden="true"
-          className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[90vw] max-w-[820px] h-[420px] rounded-full bg-gradient-to-tr from-orange-500/20 via-amber-500/12 to-transparent dark:from-orange-500/20 dark:via-orange-600/10 dark:to-transparent blur-[90px]"
+          className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[90vw] max-w-[820px] h-[420px] rounded-full bg-gradient-to-tr from-blue-600/20 via-indigo-500/15 to-cyan-400/10 dark:from-blue-600/25 dark:via-indigo-500/15 dark:to-cyan-500/10 blur-[90px]"
         />
 
         {/* Soft bottom transition into next section */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white dark:from-neutral-950 via-white/60 dark:via-neutral-950/60 to-transparent z-[5]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-50 dark:from-[#05070c] via-slate-50/60 dark:via-[#05070c]/60 to-transparent z-[5]"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-center text-center">
@@ -397,13 +379,13 @@ export default function App() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-orange-200/80 dark:border-orange-800/50 shadow-sm mb-5"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-[#0b101b]/90 backdrop-blur-md border border-blue-200/80 dark:border-blue-500/30 shadow-sm mb-5"
           >
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-orange-500 to-orange-600" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-gradient-to-r from-blue-500 to-cyan-400" />
             </span>
-            <span className="text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200">
+            <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
               {PROFILE.availability}
             </span>
           </motion.div>
@@ -415,10 +397,10 @@ export default function App() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="relative z-10 tracking-tight leading-[1.03]"
           >
-            <span className="block text-4xl sm:text-6xl lg:text-7xl font-bold text-neutral-950 dark:text-white">
+            <span className="block text-4xl sm:text-6xl lg:text-7xl font-bold text-slate-950 dark:text-white">
               {PROFILE.roleLine1}
             </span>
-            <span className="block font-serif-editorial italic text-5xl sm:text-7xl lg:text-8xl font-normal bg-gradient-to-r from-orange-500 via-orange-600 to-neutral-900 dark:from-orange-400 dark:via-orange-500 dark:to-amber-200 bg-clip-text text-transparent mt-1">
+            <span className="block font-serif-editorial italic text-5xl sm:text-7xl lg:text-8xl font-normal bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 dark:from-blue-400 dark:via-indigo-400 dark:to-cyan-300 bg-clip-text text-transparent mt-1">
               {PROFILE.roleLine2}
             </span>
           </motion.h1>
@@ -432,19 +414,19 @@ export default function App() {
               transition={{ duration: 0.6, delay: 0.25 }}
               className="lg:col-span-3 flex flex-col items-center lg:items-start gap-4 order-2 lg:order-1"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-neutral-900/90 border border-neutral-200 dark:border-neutral-800 shadow-sm text-sm font-medium text-neutral-700 dark:text-neutral-200">
-                <MapPin className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-[#0b101b]/90 border border-slate-200 dark:border-slate-800 shadow-sm text-sm font-medium text-slate-700 dark:text-slate-200">
+                <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>{PROFILE.location}</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-neutral-200/80 dark:border-neutral-800 shadow-sm text-left max-w-xs">
-                <div className="text-xs font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+              <div className="p-4 rounded-2xl bg-white/85 dark:bg-[#0b101b]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm text-left max-w-xs">
+                <div className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                   Academic &amp; Impact
                 </div>
-                <div className="mt-1 text-lg font-bold text-neutral-950 dark:text-white">
+                <div className="mt-1 text-lg font-bold text-slate-950 dark:text-white">
                   {PROFILE.gpa}
                 </div>
-                <div className="text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
                   {PROFILE.badgeHighlight}
                 </div>
               </div>
@@ -465,7 +447,7 @@ export default function App() {
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  className="w-full h-auto object-contain drop-shadow-[0_24px_45px_rgba(234,88,12,0.26)]"
+                  className="w-full h-auto object-contain drop-shadow-[0_24px_45px_rgba(37,99,235,0.28)]"
                   style={{
                     maskImage: "linear-gradient(to bottom, black 72%, transparent 100%)",
                     WebkitMaskImage: "linear-gradient(to bottom, black 72%, transparent 100%)",
@@ -476,7 +458,7 @@ export default function App() {
                 <motion.div
                   animate={{ y: [0, -6, 0] }}
                   transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-orange-200/80 dark:border-orange-700/60 shadow-lg flex items-center gap-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400"
+                  className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-white/95 dark:bg-[#0b101b]/95 backdrop-blur-md border border-blue-200/80 dark:border-blue-500/40 shadow-lg flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400"
                 >
                   <BarChart3 className="w-3.5 h-3.5" />
                   <span>Rp 350M+ Impact</span>
@@ -491,12 +473,12 @@ export default function App() {
               transition={{ duration: 0.6, delay: 0.25 }}
               className="lg:col-span-3 flex flex-col items-center lg:items-end text-center lg:text-right gap-4 order-3"
             >
-              <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 max-w-xs leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed">
                 {PROFILE.shortBio}
               </p>
               <a
                 href="#works"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-neutral-950 dark:bg-orange-500 dark:text-neutral-950 hover:bg-orange-600 dark:hover:bg-orange-400 shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-slate-950 dark:bg-blue-600 dark:text-white hover:bg-blue-600 dark:hover:bg-blue-500 shadow-lg shadow-blue-500/20 transition-all hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span>View Selected Works</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -509,9 +491,9 @@ export default function App() {
       {/* ================= COLLABORATED ORGANIZATIONS (LOGO CLOUD SLIDER) ================= */}
       <section className="pt-4 pb-3 sm:pt-6 sm:pb-4 overflow-x-clip">
         <div className="mx-auto max-w-5xl px-4 sm:px-8">
-          <h2 className="mb-4 text-center font-medium text-base sm:text-xl text-neutral-500 dark:text-neutral-400 tracking-tight">
+          <h2 className="mb-4 text-center font-medium text-base sm:text-xl text-slate-500 dark:text-slate-400 tracking-tight">
             Organizations &amp; Companies{" "}
-            <span className="font-semibold text-neutral-950 dark:text-white">
+            <span className="font-semibold text-slate-950 dark:text-white">
               I&apos;ve collaborated with.
             </span>
           </h2>
@@ -527,24 +509,24 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 p-7 sm:p-10 shadow-sm relative overflow-hidden"
+            className="rounded-3xl bg-white dark:bg-[#0b101b] border border-slate-200/80 dark:border-slate-800 p-7 sm:p-10 shadow-sm relative overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-8">
-                <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+                <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
                   Summary
                 </span>
-                <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white leading-snug">
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white leading-snug">
                   {PROFILE.headline}
                 </h2>
-                <p className="mt-4 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   {PROFILE.bio}
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>{PROFILE.email}</span>
@@ -553,7 +535,7 @@ export default function App() {
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>linkedin.com/in/tfajar</span>
@@ -562,7 +544,7 @@ export default function App() {
                     href={PROFILE.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
                     <AtSign className="w-3.5 h-3.5" />
                     <span>{PROFILE.instagramHandle}</span>
@@ -570,16 +552,16 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 space-y-5 lg:border-l lg:border-neutral-200/80 dark:lg:border-neutral-800 lg:pl-8">
+              <div className="lg:col-span-4 space-y-5 lg:border-l lg:border-slate-200/80 dark:lg:border-slate-800 lg:pl-8">
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-2.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2.5">
                     Top Skills
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {PROFILE.topSkills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200"
+                        className="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200"
                       >
                         {skill}
                       </span>
@@ -588,20 +570,20 @@ export default function App() {
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-orange-400 mb-2.5 flex items-center gap-1.5">
-                    <Languages className="w-3.5 h-3.5 text-orange-500" />
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-blue-400 mb-2.5 flex items-center gap-1.5">
+                    <Languages className="w-3.5 h-3.5 text-blue-500" />
                     <span>Languages</span>
                   </h3>
                   <div className="space-y-2">
                     {PROFILE.languages.map((lang) => (
                       <div
                         key={lang.name}
-                        className="flex items-center justify-between text-xs sm:text-sm px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-800/70 border border-neutral-200/70 dark:border-neutral-700/60"
+                        className="flex items-center justify-between text-xs sm:text-sm px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60"
                       >
-                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">
                           {lang.name}
                         </span>
-                        <span className="text-neutral-500 dark:text-neutral-400">
+                        <span className="text-slate-500 dark:text-slate-400">
                           {lang.level}
                         </span>
                       </div>
@@ -617,15 +599,15 @@ export default function App() {
       {/* ================= SKILLS & TOOLS MARQUEE SLIDER ================= */}
       <section
         aria-label="Core Skills Slider"
-        className="mt-10 py-6 border-y border-neutral-200/80 dark:border-neutral-800/80 bg-neutral-50/80 dark:bg-neutral-900/40 overflow-hidden"
+        className="mt-10 py-6 border-y border-slate-200/80 dark:border-slate-800/80 bg-slate-100/60 dark:bg-[#080c16] overflow-hidden"
       >
         <div className="animate-marquee flex items-center gap-4 whitespace-nowrap">
           {[...skillsMarquee, ...skillsMarquee].map(({ label, Icon }, idx) => (
             <div
               key={`${label}-${idx}`}
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 shadow-sm text-xs sm:text-sm font-semibold text-neutral-800 dark:text-neutral-200 hover:border-orange-500/60 dark:hover:border-orange-500/60 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white dark:bg-[#0b101b] border border-slate-200/90 dark:border-slate-800 shadow-sm text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 hover:border-blue-500/60 dark:hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500/12 text-orange-600 dark:text-orange-400">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/12 text-blue-600 dark:text-blue-400">
                 <Icon className="w-3.5 h-3.5" />
               </span>
               <span>{label}</span>
@@ -641,7 +623,7 @@ export default function App() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400"
+            className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400"
           >
             What I Do
           </motion.span>
@@ -651,14 +633,14 @@ export default function App() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mt-3 text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug text-neutral-950 dark:text-white"
+            className="mt-3 text-2xl sm:text-4xl lg:text-5xl font-bold leading-snug text-slate-950 dark:text-white"
           >
             My focus is on blending{" "}
-            <span className="text-neutral-400 dark:text-neutral-500">
+            <span className="text-slate-400 dark:text-slate-500">
               clear data strategy, thoughtful analysis,
             </span>{" "}
             and business empathy to{" "}
-            <span className="bg-gradient-to-r from-orange-500 via-orange-600 to-neutral-900 dark:from-orange-400 dark:to-amber-200 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 dark:from-blue-400 dark:via-indigo-400 dark:to-cyan-300 bg-clip-text text-transparent">
               craft solutions that solve real problems.
             </span>
           </motion.h2>
@@ -673,7 +655,7 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.06 }}
                 whileHover={{ y: -3, scale: 1.04 }}
-                className="px-4 py-2 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-200"
+                className="px-4 py-2 rounded-full bg-white dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200"
               >
                 <span className={`w-2.5 h-2.5 rounded-full bg-gradient-to-r ${skill.color}`} />
                 <span>{skill.label}</span>
@@ -687,7 +669,7 @@ export default function App() {
       <section id="showcase" aria-label="3D Project Corridor">
         <Suspense
           fallback={
-            <div className="h-[100svh] w-full bg-neutral-50 dark:bg-neutral-950" />
+            <div className="h-[100svh] w-full bg-slate-50 dark:bg-[#05070c]" />
           }
         >
           <PerspectiveTunnelHero
@@ -703,14 +685,14 @@ export default function App() {
       {/* ================= THE PROCESS ("Here's how it works") ================= */}
       <section
         id="process"
-        className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-neutral-50/80 dark:bg-neutral-900/40 relative overflow-hidden"
+        className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 bg-slate-100/70 dark:bg-[#080c16] relative overflow-hidden"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+            <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
               The Process
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 dark:text-white">
               Here&apos;s how it works
             </h2>
           </div>
@@ -724,15 +706,15 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.12 }}
                 whileHover={{ y: -6, rotate: 0 }}
-                className={`p-7 sm:p-8 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-lg shadow-orange-500/5 ${step.rotate} transition-all`}
+                className={`p-7 sm:p-8 rounded-3xl bg-white dark:bg-[#0b101b] border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-blue-500/5 ${step.rotate} transition-all`}
               >
-                <div className="text-4xl font-bold bg-gradient-to-r from-orange-500 to-neutral-900 dark:from-orange-400 dark:to-amber-200 bg-clip-text text-transparent">
+                <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent">
                   {step.number}
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-neutral-950 dark:text-white">
+                <h3 className="mt-4 text-xl font-bold text-slate-950 dark:text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
                   {step.description}
                 </p>
               </motion.div>
@@ -744,21 +726,21 @@ export default function App() {
       {/* ================= INTERACTIVE EXPERIENCE SECTION ================= */}
       <section
         id="experience"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-neutral-50/80 dark:bg-neutral-900/40"
+        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-slate-100/70 dark:bg-[#080c16]"
       >
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+              <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
                 About &amp; Journey
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
+              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 dark:text-white">
                 Pushing Boundaries{" "}
-                <span className="text-neutral-400 dark:text-neutral-500 font-normal">
+                <span className="text-slate-400 dark:text-slate-500 font-normal">
                   since 2022
                 </span>
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
                 {isID
                   ? "Pilih kategori pengalaman di bawah, geser galeri atau klik badge lanyard untuk membalik kartu dan membuka detail lengkap."
                   : "Filter by category below, then click any lanyard badge to flip it and open the full experience page."}
@@ -766,7 +748,7 @@ export default function App() {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 self-start shadow-sm">
+            <div className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 self-start shadow-sm">
               {[
                 { id: "all", label: `All (${expCounts.all})` },
                 { id: "work", label: `Work Experience (${expCounts.work})` },
@@ -780,8 +762,8 @@ export default function App() {
                   onClick={() => setExpFilter(tab.id)}
                   className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     expFilter === tab.id
-                      ? "bg-orange-500 text-neutral-950 shadow-sm"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
                 >
                   {tab.label}
@@ -791,7 +773,7 @@ export default function App() {
           </div>
 
           {/* Interactive Lanyard Rail (Larger Badges) */}
-          <div className="rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 bg-background shadow-xl shadow-orange-500/5">
+          <div className="rounded-[2rem] overflow-hidden border border-slate-200 dark:border-slate-800 bg-background shadow-xl shadow-blue-500/5">
             <Suspense
               fallback={
                 <div className="h-[520px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
@@ -880,16 +862,16 @@ export default function App() {
             ).map((guide) => (
               <div
                 key={guide.step}
-                className="flex items-start gap-3 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white/90 dark:bg-neutral-900/80 px-4 py-3.5 shadow-sm"
+                className="flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-[#0b101b]/90 px-4 py-3.5 shadow-sm"
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-500/15 text-xs font-bold text-orange-600 dark:text-orange-400">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-xs font-bold text-blue-600 dark:text-blue-400">
                   {guide.step}
                 </span>
                 <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-neutral-950 dark:text-white">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">
                     {guide.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {guide.desc}
                   </p>
                 </div>
@@ -906,7 +888,7 @@ export default function App() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 text-neutral-900 dark:text-orange-200 opacity-[0.06] dark:opacity-[0.08]"
+          className="pointer-events-none absolute inset-0 text-slate-900 dark:text-blue-300 opacity-[0.06] dark:opacity-[0.09]"
           style={{
             backgroundImage:
               "radial-gradient(currentColor 1.1px, transparent 1.4px)",
@@ -915,13 +897,13 @@ export default function App() {
         />
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="text-center mb-10 sm:mb-12">
-            <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+            <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
               Selected Works
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 dark:text-white">
               Featured Projects
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               {isID
                 ? "Arahkan kursor atau klik kartu untuk memperbesar, lalu tekan tombol Detail untuk membuka studi kasus lengkap."
                 : "Hover or click any card to expand it, then press View to open the full case study."}
@@ -930,7 +912,7 @@ export default function App() {
 
           <Suspense
             fallback={
-              <div className="h-[460px] w-full rounded-3xl bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+              <div className="h-[460px] w-full rounded-3xl bg-slate-100 dark:bg-slate-900 animate-pulse" />
             }
           >
             <CollapsingCards
@@ -946,7 +928,7 @@ export default function App() {
             />
           </Suspense>
 
-          <p className="mt-8 text-center font-mono text-[11px] tracking-[0.16em] text-neutral-500 dark:text-neutral-400 uppercase">
+          <p className="mt-8 text-center font-mono text-[11px] tracking-[0.16em] text-slate-500 dark:text-slate-400 uppercase">
             {isID
               ? "Hover atau klik untuk membuka kartu · Tekan Detail untuk studi kasus"
               : "Hover or click to expand · Press View for full case study"}
@@ -958,13 +940,13 @@ export default function App() {
       <section id="education" className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10 sm:mb-12">
-            <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+            <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
               Academic &amp; Credentials
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-neutral-950 dark:text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-950 dark:text-white">
               Education, Honors &amp; Certifications
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400">
               {isID
                 ? "Arahkan kursor untuk efek 3D mengambang, lalu klik kartu untuk membuka detail lengkap."
                 : "Hover for the floating 3D tilt effect, then click any card to inspect full details."}
@@ -1006,37 +988,37 @@ export default function App() {
                 }}
                 className="w-full cursor-pointer text-left"
               >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[340px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
+                <CardBody className="bg-white dark:bg-[#0b101b] relative group/card hover:shadow-2xl hover:shadow-blue-500/15 dark:border-slate-800 border-slate-200 w-full h-full min-h-[340px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <CardItem
                         translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-orange-500 to-neutral-900 text-white"
+                        className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
                       >
                         GPA 3.95 / 4.00
                       </CardItem>
                       <CardItem
                         translateZ="40"
-                        className="text-xs font-mono text-neutral-500 dark:text-neutral-400"
+                        className="text-xs font-mono text-slate-500 dark:text-slate-400"
                       >
                         Jun 2022 - Sep 2026
                       </CardItem>
                     </div>
                     <CardItem
                       translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
+                      className="mt-4 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors"
                     >
                       UPN &quot;Veteran&quot; Jawa Timur
                     </CardItem>
                     <CardItem
                       as="p"
                       translateZ="45"
-                      className="text-sm font-medium text-neutral-600 dark:text-neutral-300 mt-1"
+                      className="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1"
                     >
                       Bachelor of Informatics Engineering
                     </CardItem>
                     <CardItem translateZ="90" className="w-full mt-5">
-                      <div className="h-36 w-full rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center p-5 group-hover/card:shadow-xl transition-shadow">
+                      <div className="h-36 w-full rounded-2xl bg-slate-50 dark:bg-[#05070c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-center p-5 group-hover/card:shadow-xl transition-shadow">
                         <img
                           src="/logos/upn.webp"
                           alt='Logo UPN "Veteran" Jawa Timur'
@@ -1048,13 +1030,13 @@ export default function App() {
                   <div className="mt-6 flex items-center justify-between">
                     <CardItem
                       translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
+                      className="text-xs text-slate-500 dark:text-slate-400"
                     >
                       Thesis · JIP Paper · ISO Audit
                     </CardItem>
                     <CardItem
                       translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 dark:bg-blue-600 text-white text-xs font-bold"
                     >
                       <span>View Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1094,39 +1076,39 @@ export default function App() {
                 }}
                 className="w-full cursor-pointer text-left"
               >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[340px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
+                <CardBody className="bg-white dark:bg-[#0b101b] relative group/card hover:shadow-2xl hover:shadow-blue-500/15 dark:border-slate-800 border-slate-200 w-full h-full min-h-[340px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <CardItem
                         translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-bold bg-neutral-900 dark:bg-neutral-800 text-orange-400"
+                        className="px-3 py-1 rounded-full text-xs font-bold bg-slate-900 dark:bg-slate-800 text-blue-400"
                       >
                         High School
                       </CardItem>
                       <CardItem
                         translateZ="40"
-                        className="text-xs font-mono text-neutral-500 dark:text-neutral-400"
+                        className="text-xs font-mono text-slate-500 dark:text-slate-400"
                       >
                         2019 - 2022
                       </CardItem>
                     </div>
                     <CardItem
                       translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
+                      className="mt-4 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors"
                     >
                       SMAN 2 Blitar
                     </CardItem>
                     <CardItem
                       as="p"
                       translateZ="45"
-                      className="text-sm font-medium text-neutral-600 dark:text-neutral-300 mt-1"
+                      className="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1"
                     >
                       Kota Blitar, Jawa Timur
                     </CardItem>
                     <CardItem translateZ="90" className="w-full mt-5">
-                      <div className="h-36 w-full rounded-2xl bg-gradient-to-br from-neutral-950 via-neutral-900 to-orange-600/90 border border-neutral-800 flex flex-col items-center justify-center p-5 text-white group-hover/card:shadow-xl transition-shadow">
-                        <GraduationCap className="w-12 h-12 text-orange-400 mb-2" />
-                        <span className="text-xs font-mono uppercase tracking-widest text-orange-100">
+                      <div className="h-36 w-full rounded-2xl bg-gradient-to-br from-[#05070c] via-slate-900 to-blue-700/90 border border-slate-800 flex flex-col items-center justify-center p-5 text-white group-hover/card:shadow-xl transition-shadow">
+                        <GraduationCap className="w-12 h-12 text-blue-400 mb-2" />
+                        <span className="text-xs font-mono uppercase tracking-widest text-blue-100">
                           Alumni 2019 - 2022
                         </span>
                       </div>
@@ -1135,13 +1117,13 @@ export default function App() {
                   <div className="mt-6 flex items-center justify-between">
                     <CardItem
                       translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
+                      className="text-xs text-slate-500 dark:text-slate-400"
                     >
                       Blitar · East Java
                     </CardItem>
                     <CardItem
                       translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 dark:bg-blue-600 text-white text-xs font-bold"
                     >
                       <span>View Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1186,25 +1168,25 @@ export default function App() {
                 }}
                 className="w-full cursor-pointer text-left"
               >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
+                <CardBody className="bg-white dark:bg-[#0b101b] relative group/card hover:shadow-2xl hover:shadow-blue-500/15 dark:border-slate-800 border-slate-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <CardItem
                         translateZ="40"
-                        className="w-11 h-11 rounded-2xl bg-neutral-950 dark:bg-orange-500/15 flex items-center justify-center text-orange-400"
+                        className="w-11 h-11 rounded-2xl bg-slate-950 dark:bg-blue-500/15 flex items-center justify-center text-blue-400"
                       >
                         <Award className="w-5 h-5" />
                       </CardItem>
                       <CardItem
                         translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/60"
+                        className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60"
                       >
                         {EDUCATION_ACHIEVEMENTS.achievements.length} Awards
                       </CardItem>
                     </div>
                     <CardItem
                       translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
+                      className="mt-4 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors"
                     >
                       Honors &amp; Achievements
                     </CardItem>
@@ -1212,9 +1194,9 @@ export default function App() {
                       {EDUCATION_ACHIEVEMENTS.achievements.slice(0, 3).map((ach, i) => (
                         <div
                           key={i}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"
                         >
-                          <Sparkles className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+                          <Sparkles className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
                           <span className="line-clamp-1">{ach}</span>
                         </div>
                       ))}
@@ -1223,13 +1205,13 @@ export default function App() {
                   <div className="mt-6 flex items-center justify-between">
                     <CardItem
                       translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
+                      className="text-xs text-slate-500 dark:text-slate-400"
                     >
                       + Volunteer Experience
                     </CardItem>
                     <CardItem
                       translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 dark:bg-blue-600 text-white text-xs font-bold"
                     >
                       <span>View All</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1274,25 +1256,25 @@ export default function App() {
                 }}
                 className="w-full cursor-pointer text-left"
               >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
+                <CardBody className="bg-white dark:bg-[#0b101b] relative group/card hover:shadow-2xl hover:shadow-blue-500/15 dark:border-slate-800 border-slate-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <CardItem
                         translateZ="40"
-                        className="w-11 h-11 rounded-2xl bg-orange-50 dark:bg-orange-950/60 flex items-center justify-center text-orange-600 dark:text-orange-400"
+                        className="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 dark:text-blue-400"
                       >
                         <ShieldCheck className="w-5 h-5" />
                       </CardItem>
                       <CardItem
                         translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-orange-500 to-neutral-900 text-white"
+                        className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
                       >
                         {EDUCATION_ACHIEVEMENTS.certifications.length} Total
                       </CardItem>
                     </div>
                     <CardItem
                       translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
+                      className="mt-4 text-xl sm:text-2xl font-bold text-slate-950 dark:text-white group-hover/card:text-blue-600 dark:group-hover/card:text-blue-400 transition-colors"
                     >
                       Certifications &amp; Licenses
                     </CardItem>
@@ -1300,12 +1282,12 @@ export default function App() {
                       {EDUCATION_ACHIEVEMENTS.certifications.slice(0, 5).map((cert) => (
                         <span
                           key={cert}
-                          className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300"
+                          className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                         >
                           {cert}
                         </span>
                       ))}
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-600 dark:text-orange-400">
+                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-500/15 text-blue-600 dark:text-blue-400">
                         +{EDUCATION_ACHIEVEMENTS.certifications.length - 5} more
                       </span>
                     </CardItem>
@@ -1313,13 +1295,13 @@ export default function App() {
                   <div className="mt-6 flex items-center justify-between">
                     <CardItem
                       translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
+                      className="text-xs text-slate-500 dark:text-slate-400"
                     >
                       BNSP · Microsoft · Google · AI
                     </CardItem>
                     <CardItem
                       translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 dark:bg-blue-600 text-white text-xs font-bold"
                     >
                       <span>View All</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1335,23 +1317,23 @@ export default function App() {
         <div className="max-w-6xl mx-auto mt-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
-              <span className="font-serif-editorial italic text-lg text-orange-600 dark:text-orange-400">
+              <span className="font-serif-editorial italic text-lg text-blue-600 dark:text-blue-400">
                 Verified Credentials
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
                 Certifications Gallery (Landscape)
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
               {isID
                 ? `Geser, scroll, atau gunakan tombol panah untuk menelusuri ${certificationItems.length} sertifikat. Klik untuk memperbesar.`
                 : `Swipe, scroll, or use the arrows to browse ${certificationItems.length} certificates. Click any card to zoom.`}
             </p>
           </div>
-          <div className="rounded-[2rem] border-2 border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 overflow-hidden shadow-lg shadow-orange-500/5">
+          <div className="rounded-[2rem] border-2 border-slate-300 dark:border-slate-800 bg-white dark:bg-[#05070c] overflow-hidden shadow-lg shadow-blue-500/5">
             <Suspense
               fallback={
-                <div className="h-[340px] sm:h-[400px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[340px] sm:h-[400px] w-full bg-slate-100 dark:bg-slate-900 animate-pulse" />
               }
             >
               <ArcGallery
@@ -1366,8 +1348,8 @@ export default function App() {
                 split={0.85}
                 parallax={0.45}
                 ratio={1.42}
-                accent={darkMode ? "#fb923c" : "#ea580c"}
-                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(23,23,23,0.75)"}
+                accent={darkMode ? "#60a5fa" : "#2563eb"}
+                ink={darkMode ? "rgba(255,255,255,0.75)" : "rgba(15,23,42,0.75)"}
                 titleWeight={700}
                 captionWeight={500}
                 showArrows
@@ -1377,7 +1359,7 @@ export default function App() {
                   if (cert) setSelectedCert(cert);
                 }}
                 cursor={
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-neutral-950 shadow-[0_16px_36px_-12px_rgba(249,115,22,0.7)]">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white shadow-[0_16px_36px_-12px_rgba(37,99,235,0.75)]">
                     Zoom ↗
                   </span>
                 }
@@ -1386,57 +1368,87 @@ export default function App() {
           </div>
         </div>
 
-        {/* Publications & Scientific Research */}
+        {/* Publications & Scientific Research (Outclass Stacking Cards) */}
         <div className="max-w-6xl mx-auto mt-10">
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/60 flex items-center justify-center text-orange-600 dark:text-orange-400">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
                 Publications &amp; Research
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
                 JIP Journal Publication, Undergraduate Thesis &amp; ISO/IEC 27001:2022 IT Audit
               </p>
             </div>
           </div>
-          <div className="rounded-[2rem] border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5 overflow-clip">
+          <div className="rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-xl shadow-blue-500/10 overflow-clip">
             <Suspense
               fallback={
-                <div className="h-[420px] w-full bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+                <div className="h-[420px] w-full bg-slate-100 dark:bg-slate-900 animate-pulse" />
               }
             >
-              <StickyServicesStack
-                theme={darkMode ? "dark" : "light"}
-                sectionLabel="(Publications & Research)"
-                sectionIntro="Peer-reviewed journal, undergraduate thesis, and ISO/IEC 27001:2022 IT governance audit."
-                ctaLabel="Let's collaborate"
-                ctaHref="#contact"
-                items={publicationStackItems}
-                enableStackDimming
-                animatePreviews
+              <StackingCards
+                darkMode={darkMode}
+                heading={isID ? "Riset & Publikasi" : "Research & Publications"}
+                subheading={
+                  isID
+                    ? "Scroll ke bawah untuk menelusuri jurnal ilmiah, skripsi, dan audit keamanan ISO"
+                    : "Scroll down to explore peer-reviewed journal, thesis, and ISO/IEC 27001:2022 audit"
+                }
+                endWord="research"
+                ctaLabel={isID ? "Baca Detail" : "Read Details"}
+                items={PUBLICATIONS.map((pub, idx) => {
+                  const covers = [
+                    "/projects/sentiment.webp",
+                    "/projects/papan-pasar.webp",
+                    "/projects/audit.webp",
+                  ];
+                  const cardColors = ["#1d4ed8", "#312e81", "#0f172a"];
+                  return {
+                    id: `pub-${idx}`,
+                    badge: pub.badge,
+                    title: pub.title,
+                    venue: pub.venue,
+                    description: pub.summary,
+                    image: covers[idx % covers.length],
+                    color: cardColors[idx % cardColors.length],
+                    onSelect: () =>
+                      openModal(
+                        {
+                          title: pub.title,
+                          subtitle: pub.venue,
+                          impact: pub.badge,
+                          description: pub.summary,
+                          highlights: [pub.summary],
+                          tools: ["Research", "Data Analysis", "Publication"],
+                        },
+                        "publication"
+                      ),
+                  };
+                })}
               />
             </Suspense>
           </div>
         </div>
 
         {/* Full Skills Matrix */}
-        <div className="max-w-6xl mx-auto mt-10 p-7 sm:p-8 rounded-3xl bg-neutral-50/90 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-neutral-800">
-          <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white mb-6">
+        <div className="max-w-6xl mx-auto mt-10 p-7 sm:p-8 rounded-3xl bg-white dark:bg-[#0b101b] border border-slate-200/80 dark:border-slate-800">
+          <h3 className="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white mb-6">
             Technical &amp; Professional Skills Matrix
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {FULL_SKILLS.map((group) => (
               <div key={group.category}>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">
                   {group.category}
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {group.items.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-neutral-700"
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-50 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700"
                     >
                       {skill}
                     </span>
@@ -1453,7 +1465,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto">
           <Suspense
             fallback={
-              <div className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+              <div className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] bg-slate-100 dark:bg-slate-900 animate-pulse" />
             }
           >
             <TiltedGridHero
@@ -1466,14 +1478,14 @@ export default function App() {
               curve={isMobile ? 64 : 76}
               fade={isMobile ? 8 : 14}
               axis={isMobile ? 53 : 54}
-              className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 shadow-xl shadow-orange-500/5"
+              className="h-[380px] sm:h-[520px] lg:h-[580px] w-full rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#05070c] shadow-xl shadow-blue-500/10"
             >
               <div className="relative z-10 flex h-full flex-col items-center justify-between py-10 sm:py-12 text-center pointer-events-none">
                 <div className="px-6">
-                  <span className="font-serif-editorial italic text-xl text-orange-600 dark:text-orange-400">
+                  <span className="font-serif-editorial italic text-xl text-blue-600 dark:text-blue-400">
                     Moments &amp; Milestones
                   </span>
-                  <h2 className="mt-1.5 text-balance text-3xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white">
+                  <h2 className="mt-1.5 text-balance text-3xl sm:text-5xl font-bold tracking-tight text-slate-950 dark:text-white">
                     Hall of Fame
                   </h2>
                 </div>
@@ -1483,13 +1495,13 @@ export default function App() {
                     {["Work", "College", "Projects", "Community"].map((label) => (
                       <span
                         key={label}
-                        className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md border border-neutral-200/80 dark:border-neutral-800 text-neutral-700 dark:text-neutral-200 shadow-sm"
+                        className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-white/85 dark:bg-[#0b101b]/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-sm"
                       >
                         {label}
                       </span>
                     ))}
                   </div>
-                  <p className="max-w-lg text-balance text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+                  <p className="max-w-lg text-balance text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                     {isID
                       ? "Kumpulan momen perjalanan karier, perkuliahan, proyek data, dan aktivitas komunitas dari waktu ke waktu."
                       : "A curated archive of career milestones, university life, data projects, and community moments."}
@@ -1504,15 +1516,15 @@ export default function App() {
       {/* ================= FINAL CTA & OVERSIZED FOOTER ================= */}
       <footer id="contact" className="pt-10 pb-8 px-5 sm:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
-          {/* Obsidian & Orange MicroSlats CTA Banner */}
-          <div className="relative isolate min-h-[30rem] sm:min-h-[34rem] rounded-[2.5rem] border-2 border-neutral-300 dark:border-neutral-700 hover:border-orange-500/60 dark:hover:border-orange-500/60 transition-colors shadow-2xl shadow-orange-500/15 overflow-hidden flex flex-col items-center justify-center px-6 py-16">
+          {/* Obsidian & Electric Blue MicroSlats CTA Banner */}
+          <div className="relative isolate min-h-[30rem] sm:min-h-[34rem] rounded-[2.5rem] border-2 border-slate-300 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-colors shadow-2xl shadow-blue-500/15 overflow-hidden flex flex-col items-center justify-center px-6 py-16">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-55 dark:opacity-90">
               <Suspense fallback={null}>
                 <MicroSlats
                   preset="swell"
-                  color={darkMode ? "#f97316" : "#ea580c"}
-                  glintColor={darkMode ? "#fff7ed" : "#fb923c"}
-                  backgroundColor={darkMode ? "#0a0a0a" : "#fafaf9"}
+                  color={darkMode ? "#3b82f6" : "#2563eb"}
+                  glintColor={darkMode ? "#93c5fd" : "#60a5fa"}
+                  backgroundColor={darkMode ? "#05070c" : "#f8fafc"}
                   slatWidth={10}
                   slatHeight={24}
                   gap={3}
@@ -1529,7 +1541,7 @@ export default function App() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-b from-white/75 via-white/35 to-white/15 dark:from-neutral-950/70 dark:via-neutral-950/35 dark:to-neutral-950/20"
+              className="pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-b from-white/75 via-white/35 to-white/15 dark:from-[#05070c]/70 dark:via-[#05070c]/35 dark:to-[#05070c]/20"
             />
 
             <motion.h2
@@ -1537,18 +1549,18 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15, duration: 0.7, ease: "easeInOut" }}
-              className="relative z-10 text-center text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white"
+              className="relative z-10 text-center text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-950 dark:text-white"
             >
               Let&apos;s Make It{" "}
-              <span className="text-orange-600 dark:text-orange-400">Happen</span>
+              <span className="text-blue-600 dark:text-blue-400">Happen</span>
             </motion.h2>
-            <p className="relative z-10 mt-4 text-center text-sm sm:text-base text-neutral-700 dark:text-neutral-200 max-w-xl mx-auto">
+            <p className="relative z-10 mt-4 text-center text-sm sm:text-base text-slate-700 dark:text-slate-200 max-w-xl mx-auto">
               Looking for a Data Analyst or BI Specialist to turn your data into clear decisions? Let&apos;s collaborate.
             </p>
             <div className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-orange-500 text-neutral-950 font-semibold text-sm hover:bg-orange-400 transition-transform hover:scale-[1.03] shadow-lg shadow-orange-500/25"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-500 transition-transform hover:scale-[1.03] shadow-lg shadow-blue-500/25"
               >
                 <Mail className="w-4 h-4" />
                 <span>{PROFILE.email}</span>
@@ -1557,7 +1569,7 @@ export default function App() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-neutral-300/80 dark:border-white/20 text-neutral-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-slate-300/80 dark:border-white/20 text-slate-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>LinkedIn</span>
@@ -1566,7 +1578,7 @@ export default function App() {
                 href={PROFILE.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-neutral-300/80 dark:border-white/20 text-neutral-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-md border border-slate-300/80 dark:border-white/20 text-slate-900 dark:text-white font-semibold text-sm hover:bg-white dark:hover:bg-white/20 transition-transform hover:scale-[1.03]"
               >
                 <AtSign className="w-4 h-4" />
                 <span>{PROFILE.instagramHandle}</span>
@@ -1575,21 +1587,21 @@ export default function App() {
           </div>
 
           {/* Footer Links */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
             <div className="flex flex-wrap justify-center items-center gap-6">
-              <a href="#" className="hover:text-orange-600 dark:hover:text-orange-400">
+              <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400">
                 Home
               </a>
-              <a href="#showcase" className="hover:text-orange-600 dark:hover:text-orange-400">
+              <a href="#showcase" className="hover:text-blue-600 dark:hover:text-blue-400">
                 Showcase
               </a>
-              <a href="#works" className="hover:text-orange-600 dark:hover:text-orange-400">
+              <a href="#works" className="hover:text-blue-600 dark:hover:text-blue-400">
                 Works
               </a>
-              <a href="#experience" className="hover:text-orange-600 dark:hover:text-orange-400">
+              <a href="#experience" className="hover:text-blue-600 dark:hover:text-blue-400">
                 Experience
               </a>
-              <a href="#education" className="hover:text-orange-600 dark:hover:text-orange-400">
+              <a href="#education" className="hover:text-blue-600 dark:hover:text-blue-400">
                 Education
               </a>
             </div>
@@ -1598,7 +1610,7 @@ export default function App() {
 
           {/* Oversized Editorial Footer Typography */}
           <div className="mt-8 overflow-hidden select-none text-center">
-            <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-neutral-950/90 dark:text-white/90">
+            <div className="font-serif-editorial italic text-[clamp(4rem,15vw,12rem)] leading-none tracking-tighter text-slate-950/90 dark:text-white/90">
               {PROFILE.shortName}
             </div>
           </div>
@@ -1613,14 +1625,14 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-3xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full rounded-3xl bg-white dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                   {selectedCert.issuer}
                 </p>
-                <h4 className="text-sm sm:text-lg font-bold text-neutral-950 dark:text-white leading-snug">
+                <h4 className="text-sm sm:text-lg font-bold text-slate-950 dark:text-white leading-snug">
                   {selectedCert.title}
                 </h4>
               </div>
@@ -1628,12 +1640,12 @@ export default function App() {
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label="Tutup sertifikat"
-                className="shrink-0 flex size-9 items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-white hover:bg-orange-500 hover:text-neutral-950 font-bold transition-colors cursor-pointer"
+                className="shrink-0 flex size-9 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white hover:bg-blue-600 hover:text-white font-bold transition-colors cursor-pointer"
               >
                 ✕
               </button>
             </div>
-            <div className="p-4 sm:p-6 bg-neutral-100 dark:bg-neutral-900 flex items-center justify-center">
+            <div className="p-4 sm:p-6 bg-slate-100 dark:bg-[#05070c] flex items-center justify-center">
               <img
                 src={selectedCert.image}
                 alt={selectedCert.title}

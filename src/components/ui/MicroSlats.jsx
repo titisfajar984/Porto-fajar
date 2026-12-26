@@ -351,9 +351,9 @@ void main() {
 
 const MicroSlats = ({
   preset = 'swell',
-  color = '#f97316',
-  glintColor = '#fff7ed',
-  backgroundColor = '#0a0a0a',
+  color = '#3b82f6',
+  glintColor = '#eff6ff',
+  backgroundColor = '#05070c',
   slatWidth = 10,
   slatHeight = 25,
   gap = 3,

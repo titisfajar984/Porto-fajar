@@ -237,8 +237,8 @@ const CSS = `
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #0a0a0a;
-  background: #f97316;
+  color: #ffffff;
+  background: #2563eb;
   border: none;
   border-radius: 999px;
   padding: 8px 14px;
@@ -257,7 +257,7 @@ const CSS = `
 }
 
 .cc-cta:hover {
-  background: #fb923c;
+  background: #3b82f6;
 }
 
 .cc-card.active .cc-cta {

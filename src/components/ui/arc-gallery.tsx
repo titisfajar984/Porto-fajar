@@ -121,7 +121,7 @@ export function ArcGallery({
   split = 1,
   parallax = 1,
   ratio = 1.48,
-  accent = "#f97316",
+  accent = "#3b82f6",
   ink = "rgba(255,255,255,0.75)",
   titleWeight = 600,
   captionWeight = 400,
@@ -593,7 +593,7 @@ export function ArcGallery({
               type="button"
               aria-label="Sebelumnya"
               onClick={() => stepFnRef.current(-1)}
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex size-10 sm:size-12 cursor-pointer items-center justify-center rounded-full border border-neutral-300/80 dark:border-white/20 bg-white/85 dark:bg-neutral-900/80 text-neutral-900 dark:text-white backdrop-blur-md shadow-lg transition-all hover:scale-105 hover:bg-orange-500 hover:border-orange-500 hover:text-neutral-950 active:scale-95"
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex size-10 sm:size-12 cursor-pointer items-center justify-center rounded-full border border-slate-300/80 dark:border-white/20 bg-white/85 dark:bg-slate-900/80 text-slate-900 dark:text-white backdrop-blur-md shadow-lg transition-all hover:scale-105 hover:bg-blue-600 hover:border-blue-600 hover:text-white active:scale-95"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
                 <path d="M15 18l-6-6 6-6" />
@@ -603,7 +603,7 @@ export function ArcGallery({
               type="button"
               aria-label="Berikutnya"
               onClick={() => stepFnRef.current(1)}
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex size-10 sm:size-12 cursor-pointer items-center justify-center rounded-full border border-neutral-300/80 dark:border-white/20 bg-white/85 dark:bg-neutral-900/80 text-neutral-900 dark:text-white backdrop-blur-md shadow-lg transition-all hover:scale-105 hover:bg-orange-500 hover:border-orange-500 hover:text-neutral-950 active:scale-95"
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex size-10 sm:size-12 cursor-pointer items-center justify-center rounded-full border border-slate-300/80 dark:border-white/20 bg-white/85 dark:bg-slate-900/80 text-slate-900 dark:text-white backdrop-blur-md shadow-lg transition-all hover:scale-105 hover:bg-blue-600 hover:border-blue-600 hover:text-white active:scale-95"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
                 <path d="M9 18l6-6-6-6" />

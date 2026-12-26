@@ -36,19 +36,19 @@ export default function DetailModal({ item, type, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.96 }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
-            className="relative z-10 w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-2xl shadow-orange-500/15 p-6 sm:p-8"
+            className="relative z-10 w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 shadow-2xl shadow-blue-500/15 p-6 sm:p-8"
           >
             {/* Close button */}
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-orange-100 dark:hover:bg-orange-950 hover:text-orange-600 dark:hover:text-orange-400 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-blue-950 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Category Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/60 mb-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60 mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {type === "experience"
@@ -75,19 +75,19 @@ export default function DetailModal({ item, type, onClose }) {
             <h3 className="text-2xl sm:text-3xl font-bold text-neutral-950 dark:text-white pr-10 leading-tight">
               {type === "experience" ? item.role : item.title}
             </h3>
-            <p className="mt-1.5 text-base font-semibold text-orange-600 dark:text-orange-400">
+            <p className="mt-1.5 text-base font-semibold text-blue-600 dark:text-blue-400">
               {type === "experience" ? item.company : item.subtitle}
             </p>
 
             {/* Meta Info */}
             {type === "experience" && (
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-orange-500" />
+                  <Calendar className="w-4 h-4 text-blue-500" />
                   {item.period}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-neutral-800 dark:text-orange-400" />
+                  <MapPin className="w-4 h-4 text-slate-800 dark:text-blue-400" />
                   {item.location}
                 </span>
               </div>
@@ -116,12 +116,12 @@ export default function DetailModal({ item, type, onClose }) {
                 {item.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="p-3.5 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50/70 dark:from-orange-950/35 dark:to-neutral-900 border border-orange-200/70 dark:border-orange-900/50"
+                    className="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/70 dark:from-blue-950/35 dark:to-slate-900 border border-blue-200/70 dark:border-blue-900/50"
                   >
-                    <div className="text-xl font-bold bg-gradient-to-r from-orange-600 to-neutral-900 dark:from-orange-400 dark:to-amber-300 bg-clip-text text-transparent">
+                    <div className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-900 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent">
                       {m.value}
                     </div>
-                    <div className="text-xs font-medium text-neutral-600 dark:text-neutral-400 mt-0.5">
+                    <div className="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5">
                       {m.label}
                     </div>
                   </div>
@@ -131,11 +131,11 @@ export default function DetailModal({ item, type, onClose }) {
 
             {/* Impact Banner (for Project / Education / Cards) */}
             {type !== "experience" && item.impact && (
-              <div className="mt-5 p-4 rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50/70 dark:from-orange-950/35 dark:to-neutral-900 border border-orange-200/70 dark:border-orange-900/50 flex items-center justify-between gap-4">
-                <span className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
+              <div className="mt-5 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/70 dark:from-blue-950/35 dark:to-slate-900 border border-blue-200/70 dark:border-blue-900/50 flex items-center justify-between gap-4">
+                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
                   {type === "education" ? "Highlight" : "Key Impact"}
                 </span>
-                <span className="text-base font-bold bg-gradient-to-r from-orange-600 to-neutral-900 dark:from-orange-400 dark:to-amber-300 bg-clip-text text-transparent text-right">
+                <span className="text-base font-bold bg-gradient-to-r from-blue-600 to-indigo-900 dark:from-blue-400 dark:to-cyan-300 bg-clip-text text-transparent text-right">
                   {item.impact}
                 </span>
               </div>
@@ -143,16 +143,16 @@ export default function DetailModal({ item, type, onClose }) {
 
             {/* Highlights */}
             <div className="mt-6">
-              <h4 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-3">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
                 Key Achievements & Contributions
               </h4>
               <ul className="space-y-3">
                 {item.highlights.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-3 text-sm sm:text-base text-neutral-700 dark:text-neutral-300"
+                    className="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-300"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                     <span>{point}</span>
                   </li>
                 ))}

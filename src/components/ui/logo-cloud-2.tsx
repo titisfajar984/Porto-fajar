@@ -123,7 +123,7 @@ export function LogoCloud({ className, ...props }: LogoCloudProps) {
           >
             {idx % 2 === 0 && (
               <PlusIcon
-                className="-right-[10.5px] top-1/2 -translate-y-1/2 absolute z-10 size-5 text-orange-500/75"
+                className="-right-[10.5px] top-1/2 -translate-y-1/2 absolute z-10 size-5 text-blue-500/75"
                 strokeWidth={1.25}
               />
             )}
@@ -142,7 +142,7 @@ function LogoCard({ logo, className, children, ...props }: LogoCardProps) {
   return (
     <div
       className={cn(
-        "group flex flex-col items-center justify-center px-5 py-5 sm:py-6 text-center transition-colors hover:bg-orange-50/70 dark:hover:bg-orange-950/20 min-h-[104px] sm:min-h-[116px]",
+        "group flex flex-col items-center justify-center px-5 py-5 sm:py-6 text-center transition-colors hover:bg-blue-50/70 dark:hover:bg-blue-950/20 min-h-[104px] sm:min-h-[116px]",
         className
       )}
       {...props}

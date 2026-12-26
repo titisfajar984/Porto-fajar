@@ -116,7 +116,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
       onClick={card.item.onClick}
       className="pointer-events-auto absolute left-1/2 top-1/2 aspect-[4/5] will-change-transform select-none cursor-pointer"
     >
-      <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl shadow-black/40 dark:shadow-black/90 ring-1 ring-neutral-900/15 dark:ring-white/15 transition-all duration-500 hover:ring-orange-500/80 dark:hover:ring-orange-400/80 hover:shadow-orange-500/25">
+      <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-slate-900 shadow-2xl shadow-black/40 dark:shadow-black/90 ring-1 ring-slate-900/15 dark:ring-white/15 transition-all duration-500 hover:ring-blue-500/80 dark:hover:ring-blue-400/80 hover:shadow-blue-500/25">
         <img
           src={card.item.src}
           alt={card.item.title}
@@ -125,7 +125,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-5">
           {card.item.badge && (
-            <span className="mb-1 inline-block w-fit px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-orange-500/90 text-white">
+            <span className="mb-1 inline-block w-fit px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-blue-600/90 text-white">
               {card.item.badge}
             </span>
           )}
@@ -231,34 +231,34 @@ export default function PerspectiveTunnelHero({
   return (
     <div ref={wrapperRef} className="relative h-[220vh] w-full">
       <div
-        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-neutral-50 dark:bg-neutral-950 text-neutral-950 dark:text-white select-none flex items-center justify-center"
+        className="sticky top-0 h-[100svh] w-full overflow-hidden bg-slate-50 dark:bg-[#05070c] text-slate-950 dark:text-white select-none flex items-center justify-center"
         style={{
           perspective: stage.isMobile ? "900px" : "1200px",
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Immersive Orange & Black Grid & Radial Glow */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d4d4d8_1px,transparent_1px)] dark:bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-75 dark:opacity-70" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.16)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.22)_0%,transparent_75%)]" />
+        {/* Immersive Electric Blue & Obsidian Grid & Radial Glow */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-75 dark:opacity-70" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.16)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.22)_0%,transparent_75%)]" />
 
         {/* Depth Ring Guides */}
-        <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-orange-500/20 dark:border-orange-400/15" />
-        <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-neutral-400/40 dark:border-white/10" />
+        <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-blue-500/20 dark:border-blue-400/15" />
+        <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-slate-400/40 dark:border-white/10" />
 
         {/* Central Anchor Typography */}
         <motion.div
           style={{ scale: titleScale, opacity: titleOpacity }}
           className="pointer-events-none z-0 flex flex-col items-center text-center px-6 max-w-xl"
         >
-          <p className="text-xs font-mono uppercase tracking-[0.4em] text-orange-600 dark:text-orange-400 mb-4">
+          <p className="text-xs font-mono uppercase tracking-[0.4em] text-blue-600 dark:text-blue-400 mb-4">
             {eyebrow}
           </p>
-          <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] text-neutral-950 dark:text-white">
+          <h2 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] text-slate-950 dark:text-white">
             <span>{headlineTop}</span>
             <br />
-            <span className="text-orange-600 dark:text-orange-500">{headlineBottom}</span>
+            <span className="text-blue-600 dark:text-blue-500">{headlineBottom}</span>
           </h2>
-          <p className="mt-4 max-w-[38ch] text-sm sm:text-base font-light text-neutral-600 dark:text-neutral-400">
+          <p className="mt-4 max-w-[38ch] text-sm sm:text-base font-light text-slate-600 dark:text-slate-400">
             {subtitle}
           </p>
         </motion.div>
@@ -266,10 +266,10 @@ export default function PerspectiveTunnelHero({
         {/* Scroll Prompt */}
         <motion.div
           style={{ opacity: promptOpacity }}
-          className="pointer-events-none absolute bottom-8 z-20 flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400"
+          className="pointer-events-none absolute bottom-8 z-20 flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400"
         >
           <span>Scroll to Fly Through</span>
-          <div className="h-6 w-px bg-gradient-to-b from-orange-500 to-transparent" />
+          <div className="h-6 w-px bg-gradient-to-b from-blue-500 to-transparent" />
         </motion.div>
 
         {/* 3D Z-Space Plane */}
