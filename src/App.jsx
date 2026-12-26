@@ -21,6 +21,7 @@ import {
   PenTool,
   Megaphone,
   Smartphone,
+  ShieldCheck,
   Workflow,
   Terminal,
 } from "lucide-react";
