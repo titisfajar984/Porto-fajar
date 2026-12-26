@@ -74,17 +74,17 @@ export default function ExperienceDetailPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 hover:border-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{isID ? "Kembali ke Experience" : "Back to Experience"}</span>
           </button>
 
-          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+          <div className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-2">
             <button
               type="button"
               onClick={onBack}
-              className="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+              className="hover:text-orange-600 dark:hover:text-orange-400 cursor-pointer"
             >
               Experience
             </button>
@@ -97,7 +97,7 @@ export default function ExperienceDetailPage({
 
         {/* Hero Cover */}
         {exp.image && (
-          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-[2rem] overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl shadow-blue-500/10 bg-slate-900 mb-10">
+          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-[2rem] overflow-hidden border border-neutral-200 dark:border-neutral-800 shadow-xl shadow-orange-500/5 bg-neutral-900 mb-10">
             <img
               src={exp.image}
               alt={`${exp.role} at ${exp.company}`}
@@ -106,14 +106,14 @@ export default function ExperienceDetailPage({
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white mb-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-neutral-950 mb-3">
                   <Briefcase className="w-3.5 h-3.5" />
                   <span>{CATEGORY_LABELS[exp.category] || exp.category}</span>
                 </span>
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
                   {exp.role}
                 </h1>
-                <p className="mt-1.5 text-sm sm:text-lg font-semibold text-blue-300">
+                <p className="mt-1.5 text-sm sm:text-lg font-semibold text-orange-300">
                   {exp.company}
                 </p>
               </div>
@@ -123,22 +123,22 @@ export default function ExperienceDetailPage({
 
         {/* Meta Pills */}
         <div className="flex flex-wrap gap-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
-            <Calendar className="w-4 h-4 text-blue-500" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200">
+            <Calendar className="w-4 h-4 text-orange-500" />
             <span>{exp.period}</span>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
-            <MapPin className="w-4 h-4 text-blue-500" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-200">
+            <MapPin className="w-4 h-4 text-orange-500" />
             <span>{exp.location}</span>
           </div>
         </div>
 
         {/* Summary */}
-        <section className="rounded-3xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 mb-8">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">
+        <section className="rounded-3xl bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 p-6 sm:p-8 mb-8">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-3">
             Overview
           </h2>
-          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-200 leading-relaxed">
             {exp.summary}
           </p>
         </section>
@@ -146,16 +146,16 @@ export default function ExperienceDetailPage({
         {/* Key Metrics */}
         {exp.metrics && exp.metrics.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-4">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-4">
               Key Impact &amp; Metrics
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {exp.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl p-6 bg-white dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 shadow-sm"
+                  className="rounded-2xl p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm"
                 >
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">
+                  <div className="text-2xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400">
                     {metric.value}
                   </div>
                   <div className="mt-1 text-xs sm:text-sm font-medium text-neutral-500 dark:text-neutral-400">
@@ -179,7 +179,7 @@ export default function ExperienceDetailPage({
                   key={idx}
                   className="flex items-start gap-3 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -189,8 +189,8 @@ export default function ExperienceDetailPage({
 
         {/* Tools & Tech */}
         {exp.tools && exp.tools.length > 0 && (
-          <section className="rounded-3xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 mb-8">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-4 flex items-center gap-2">
+          <section className="rounded-3xl bg-neutral-50 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 p-6 sm:p-8 mb-8">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-4 flex items-center gap-2">
               <Wrench className="w-4 h-4" />
               <span>Tools &amp; Skills Used</span>
             </h2>
@@ -211,7 +211,7 @@ export default function ExperienceDetailPage({
         {galleryPhotos.length > 0 ? (
           <section className="mb-12">
             <div className="flex items-center justify-between gap-2 mb-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-2">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 flex items-center gap-2">
                 <FolderOpen className="w-4 h-4" />
                 <span>{isID ? "Galeri Dokumentasi" : "Documentation Gallery"} ({galleryPhotos.length} {isID ? "Foto" : "Photos"})</span>
               </h2>
@@ -238,12 +238,12 @@ export default function ExperienceDetailPage({
             </div>
           </section>
         ) : (
-          <section className="rounded-2xl border border-dashed border-blue-300 dark:border-blue-800/70 bg-blue-50/50 dark:bg-blue-950/20 p-5 sm:p-6 mb-12 flex items-start gap-3.5">
-            <FolderOpen className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              <strong className="text-slate-950 dark:text-white">Galeri Dokumentasi:</strong>{" "}
+          <section className="rounded-2xl border border-dashed border-orange-300 dark:border-orange-800/70 bg-orange-50/50 dark:bg-orange-950/20 p-5 sm:p-6 mb-12 flex items-start gap-3.5">
+            <FolderOpen className="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
+            <div className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              <strong className="text-neutral-950 dark:text-white">Galeri Dokumentasi:</strong>{" "}
               Foto kegiatan asli dapat ditambahkan ke folder{" "}
-              <code className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-blue-600 dark:text-blue-400">
+              <code className="px-1.5 py-0.5 rounded bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 text-orange-600 dark:text-orange-400">
                 public/dokumentasi/pengalaman/
               </code>{" "}
               dan akan langsung tampil di halaman ini.
@@ -265,7 +265,7 @@ export default function ExperienceDetailPage({
                 type="button"
                 onClick={() => setLightboxSrc(null)}
                 aria-label="Tutup foto"
-                className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-orange-500 hover:text-neutral-950 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -288,13 +288,13 @@ export default function ExperienceDetailPage({
             <button
               type="button"
               onClick={() => onSelectExperience(prevExp.id)}
-              className="group cursor-pointer rounded-2xl p-5 text-left bg-slate-50 dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all"
+              className="group cursor-pointer rounded-2xl p-5 text-left bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-orange-500 transition-all"
             >
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+              <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
                 <span>{isID ? "Pengalaman Sebelumnya" : "Previous Experience"}</span>
               </div>
-              <div className="mt-1.5 text-sm sm:text-base font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+              <div className="mt-1.5 text-sm sm:text-base font-bold text-neutral-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-1">
                 {prevExp.role}
               </div>
               <div className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1">
@@ -309,13 +309,13 @@ export default function ExperienceDetailPage({
             <button
               type="button"
               onClick={() => onSelectExperience(nextExp.id)}
-              className="group cursor-pointer rounded-2xl p-5 text-right bg-slate-50 dark:bg-[#0b101b] border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all"
+              className="group cursor-pointer rounded-2xl p-5 text-right bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-orange-500 transition-all"
             >
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center justify-end gap-1.5">
+              <div className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 flex items-center justify-end gap-1.5">
                 <span>{isID ? "Pengalaman Berikutnya" : "Next Experience"}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </div>
-              <div className="mt-1.5 text-sm sm:text-base font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+              <div className="mt-1.5 text-sm sm:text-base font-bold text-neutral-950 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors line-clamp-1">
                 {nextExp.role}
               </div>
               <div className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1">

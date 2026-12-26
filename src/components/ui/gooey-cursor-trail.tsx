@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 export default function GooeyCursorTrail({
-  color1 = "#3b82f6",
-  color2 = "#06b6d4",
+  color1 = "#f97316",
+  color2 = "#fb923c",
 }: {
   color1?: string;
   color2?: string;
@@ -100,7 +100,7 @@ export default function GooeyCursorTrail({
           border-radius: 50%;
           will-change: transform, opacity;
           transition: opacity 0.25s ease;
-          background: color-mix(in oklab, var(--goo-c1, #3b82f6) calc(100% - var(--t) * 100%), var(--goo-c2, #06b6d4));
+          background: color-mix(in oklab, var(--goo-c1, #f97316) calc(100% - var(--t) * 100%), var(--goo-c2, #fb923c));
         }
         .oc-goo__svg {
           position: absolute;

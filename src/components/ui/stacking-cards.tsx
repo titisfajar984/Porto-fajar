@@ -143,14 +143,14 @@ export default function StackingCards({
 const CSS = `
 .oc-sc {
   --oc-sc-h: 72vh;
-  --oc-sc-accent: #3b82f6;
+  --oc-sc-accent: #f97316;
   position: relative;
   width: 100%;
   color: #fff;
 }
 
 .oc-sc--light {
-  --oc-sc-accent: #2563eb;
+  --oc-sc-accent: #ea580c;
 }
 
 .oc-sc__intro {
@@ -165,12 +165,12 @@ const CSS = `
 .oc-sc__intro-sub {
   font-size: 13px;
   font-weight: 500;
-  color: rgba(148, 163, 184, 0.95);
+  color: rgba(163, 163, 163, 0.95);
   margin-bottom: 10px;
 }
 
 .oc-sc--light .oc-sc__intro-sub {
-  color: #475569;
+  color: #525252;
 }
 
 .oc-sc__intro-title {
@@ -179,7 +179,7 @@ const CSS = `
   line-height: 1.05;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  background: linear-gradient(90deg, #60a5fa, #3b82f6, #818cf8);
+  background: linear-gradient(90deg, #fb923c, #f97316, #fed7aa);
   -webkit-background-clip: text;
   color: transparent;
 }
@@ -250,7 +250,7 @@ const CSS = `
 .oc-sc__venue {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(191, 219, 254, 0.95);
+  color: rgba(254, 215, 170, 0.95);
   margin-bottom: 12px;
 }
 
@@ -280,7 +280,7 @@ const CSS = `
 
 .oc-sc__btn:hover {
   background: #fff;
-  color: #090d16;
+  color: #0a0a0a;
   transform: translateY(-1px);
 }
 
@@ -319,7 +319,7 @@ const CSS = `
   font-size: clamp(64px, 12vw, 156px);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: rgba(59, 130, 246, 0.16);
+  color: rgba(249, 115, 22, 0.16);
   white-space: nowrap;
 }
 

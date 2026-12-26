@@ -49,15 +49,15 @@ export const ORGANIZATIONS = [
 ];
 
 export const SKILL_PILLS_LEFT = [
-  { label: "SQL & Python", color: "from-blue-600 to-cyan-500" },
-  { label: "Power BI & SAP", color: "from-indigo-600 to-slate-900" },
-  { label: "Business Analysis", color: "from-blue-500 to-indigo-600" },
+  { label: "SQL & Python", color: "from-orange-500 to-amber-500" },
+  { label: "Power BI & SAP", color: "from-orange-600 to-neutral-900" },
+  { label: "Business Analysis", color: "from-amber-500 to-orange-600" },
 ];
 
 export const SKILL_PILLS_RIGHT = [
-  { label: "Time-Series Forecasting", color: "from-slate-800 to-blue-600" },
-  { label: "Google Ads & Demand Gen", color: "from-blue-600 to-violet-600" },
-  { label: "UI/UX & Figma", color: "from-indigo-900 to-blue-500" },
+  { label: "Time-Series Forecasting", color: "from-neutral-800 to-orange-600" },
+  { label: "Google Ads & Demand Gen", color: "from-orange-500 to-red-600" },
+  { label: "UI/UX & Figma", color: "from-neutral-900 to-orange-500" },
 ];
 
 export const PROCESS_STEPS = [
@@ -100,7 +100,7 @@ export const SELECTED_WORKS = [
       { name: "README.md", meta: "GitHub Repository", image: "/projects/analytics.webp" },
       { name: "Source Code", meta: "titisfajar984/fast-search", art: "dusk" },
     ],
-    gradient: "from-blue-500/20 via-indigo-500/20 to-slate-900/20",
+    gradient: "from-orange-500/20 via-amber-500/20 to-neutral-900/20",
     description:
       "Proyek open-source Fast Search yang dikembangkan untuk mempercepat pencarian dan akses informasi secara instan dengan arsitektur ringan dan responsif.",
     highlights: [
@@ -126,7 +126,7 @@ export const SELECTED_WORKS = [
         meta: "~85% Time Cut",
         art: {
           style: "streak",
-          colors: ["#eff6ff", "#93c5fd", "#3b82f6", "#0f172a", "#1d4ed8", "#dbeafe"],
+          colors: ["#fff7ed", "#fdba74", "#f97316", "#171717", "#ea580c", "#ffedd5"],
           scale: 0.7,
           warp: 1.5,
           angle: -0.5,
@@ -135,7 +135,7 @@ export const SELECTED_WORKS = [
       },
       { name: "Interest Return Audit.pdf", meta: "9 Months · 6 Banks" },
     ],
-    gradient: "from-blue-600/20 via-cyan-500/20 to-slate-900/20",
+    gradient: "from-orange-500/20 via-amber-500/20 to-neutral-900/20",
     description:
       "Membangun dashboard monitoring saldo giro terpusat untuk Divisi Finance & Taxation yang mencakup 25+ rekening di 6 bank berbeda, menggantikan rekapitulasi manual dan menstandarisasi ekstraksi data SAP.",
     highlights: [
@@ -160,7 +160,7 @@ export const SELECTED_WORKS = [
       { name: "PIHPS 2017-2026", meta: "10 Commodities", art: "dusk" },
       { name: "Skripsi Evaluation.pdf", meta: "MAPE -37.37%" },
     ],
-    gradient: "from-indigo-500/20 via-blue-600/20 to-slate-950/20",
+    gradient: "from-amber-500/20 via-orange-600/20 to-neutral-950/20",
     description:
       "Sistem prediksi harga 10 komoditas pangan strategis Jawa Timur menggunakan data historis PIHPS (2017-2026) dengan arsitektur Temporal Convolutional Network (TCN) dan dashboard interaktif.",
     highlights: [
@@ -185,7 +185,7 @@ export const SELECTED_WORKS = [
       { name: "Android & REST API", meta: "Kotlin · Flask", art: "verdant" },
       { name: "Capstone Brief.pdf", meta: "Distinction" },
     ],
-    gradient: "from-blue-400/20 via-indigo-600/20 to-slate-900/20",
+    gradient: "from-orange-400/20 via-orange-600/20 to-neutral-900/20",
     description:
       "Proyek capstone Bangkit Academy 2024 Batch 2 (Google, GoTo, Traveloka) dengan predikat Distinction. Mengembangkan aplikasi Android (Kotlin) dengan desain UI/UX Figma serta integrasi model Machine Learning deteksi kesehatan tanaman dan REST API.",
     highlights: [
@@ -210,7 +210,7 @@ export const SELECTED_WORKS = [
       { name: "Payment Dashboard", meta: "4 KPI Cards", art: "aurora" },
       { name: "BPMN & Fullstack.php", meta: "15+ Bugs Fixed" },
     ],
-    gradient: "from-slate-900/20 via-blue-500/20 to-cyan-500/20",
+    gradient: "from-neutral-900/20 via-orange-500/20 to-amber-500/20",
     description:
       "Mengelola 2+ proyek klien untuk sistem dashboard pemantauan transaksi pembayaran digital, analisis proses bisnis, perancangan wireframe Figma, dan pengembangan fitur fullstack berbasis PHP.",
     highlights: [
@@ -235,7 +235,7 @@ export const SELECTED_WORKS = [
       { name: "Finance Auto-PDF", meta: "Monthly Export", art: "glacier" },
       { name: "Job Pipeline Sheet", meta: "50+ Records" },
     ],
-    gradient: "from-blue-500/20 via-slate-800/20 to-indigo-600/20",
+    gradient: "from-orange-500/20 via-neutral-800/20 to-orange-600/20",
     description:
       "Serangkaian sistem integrasi data dan dashboard otomatis untuk klien UMKM dan personal productivity, lengkap dengan generator laporan PDF bulanan dan penyimpanan Google Drive.",
     highlights: [
@@ -260,7 +260,7 @@ export const SELECTED_WORKS = [
       { name: "3,992 Reviews Corpus", meta: "TF-IDF Matrix", art: "ember" },
       { name: "JIP Journal Paper.pdf", meta: "Published" },
     ],
-    gradient: "from-indigo-600/20 via-slate-900/20 to-blue-500/20",
+    gradient: "from-orange-600/20 via-neutral-900/20 to-amber-500/20",
     description:
       'Publikasi ilmiah pada Jurnal JIP berjudul "Implementasi Support Vector Machine untuk Analisis Sentimen Aplikasi Mpstore - Super App UMKM" menggunakan dataset 3,992 ulasan pengguna.',
     highlights: [
@@ -287,7 +287,7 @@ export const SELECTED_WORKS = [
         meta: "Severity Scoring",
         art: {
           style: "marble",
-          colors: ["#05070c", "#1e293b", "#2563eb", "#3b82f6", "#bfdbfe"],
+          colors: ["#09090b", "#27272a", "#ea580c", "#f97316", "#fed7aa"],
           scale: 0.7,
           warp: 3.1,
           angle: 0.6,
@@ -297,7 +297,7 @@ export const SELECTED_WORKS = [
       },
       { name: "Mitigation Roadmap.pdf", meta: "Audit Report" },
     ],
-    gradient: "from-slate-950/20 via-blue-500/20 to-indigo-400/20",
+    gradient: "from-neutral-950/20 via-orange-500/20 to-amber-400/20",
     description:
       "Audit tata kelola dan keamanan informasi pada platform e-learning ILMU berdasarkan standar internasional ISO/IEC 27001:2022.",
     highlights: [

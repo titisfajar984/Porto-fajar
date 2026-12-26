@@ -393,7 +393,7 @@ const DepthCarousel = ({
             {item.title && (
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 text-left">
                 {item.issuer && (
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-orange-400">
                     {item.issuer}
                   </span>
                 )}
