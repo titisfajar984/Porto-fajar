@@ -21,7 +21,6 @@ import {
   PenTool,
   Megaphone,
   Smartphone,
-  ShieldCheck,
   Workflow,
   Terminal,
 } from "lucide-react";
@@ -42,6 +41,7 @@ const LampContainer = lazy(() =>
 );
 const StackingCards = lazy(() => import("@/components/ui/stacking-cards"));
 const GooeyCursorTrail = lazy(() => import("@/components/ui/gooey-cursor-trail"));
+const ScrollFocusList = lazy(() => import("@/components/ui/scroll-focus-list"));
 const TeamLanyardRail = lazy(() => import("@/components/ui/team-lanyard-rail"));
 const TiltedGridHero = lazy(() => import("@/components/ui/tilted-grid-hero"));
 const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
@@ -1133,184 +1133,132 @@ export default function App() {
               </div>
             </CardContainer>
 
-            {/* 3. Honors & Achievements */}
-            <CardContainer containerClassName="py-2 w-full" className="w-full">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() =>
-                  openModal(
-                    {
-                      title: "Honors, Awards & Volunteer",
-                      subtitle: "National & Regional Recognitions",
-                      impact: "BI Best Awardee & Bangkit Distinction",
-                      description:
-                        "Penghargaan beasiswa, prestasi karya ilmiah, lulusan terbaik program nasional, serta kontribusi sukarelawan sosial dan lingkungan.",
-                      highlights: [
-                        ...EDUCATION_ACHIEVEMENTS.achievements,
-                        ...EDUCATION_ACHIEVEMENTS.volunteer,
-                      ],
-                      tools: [
-                        "Bank Indonesia Scholarship",
-                        "Bangkit Distinction",
-                        "Best Paper",
-                        "Community Impact",
-                      ],
-                    },
-                    "achievements"
-                  )
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.currentTarget.click();
-                  }
-                }}
-                className="w-full cursor-pointer text-left"
-              >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <CardItem
-                        translateZ="40"
-                        className="w-11 h-11 rounded-2xl bg-neutral-950 dark:bg-orange-500/15 flex items-center justify-center text-orange-400"
-                      >
-                        <Award className="w-5 h-5" />
-                      </CardItem>
-                      <CardItem
-                        translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/60"
-                      >
-                        {EDUCATION_ACHIEVEMENTS.achievements.length} Awards
-                      </CardItem>
-                    </div>
-                    <CardItem
-                      translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
-                    >
-                      Honors &amp; Achievements
-                    </CardItem>
-                    <CardItem translateZ="45" className="mt-3 space-y-2 w-full">
-                      {EDUCATION_ACHIEVEMENTS.achievements.slice(0, 3).map((ach, i) => (
-                        <div
-                          key={i}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300"
-                        >
-                          <Sparkles className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-                          <span className="line-clamp-1">{ach}</span>
-                        </div>
-                      ))}
-                    </CardItem>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between">
-                    <CardItem
-                      translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
-                    >
-                      + Volunteer Experience
-                    </CardItem>
-                    <CardItem
-                      translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
-                    >
-                      <span>View All</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </CardItem>
-                  </div>
-                </CardBody>
-              </div>
-            </CardContainer>
-
-            {/* 4. Certifications */}
-            <CardContainer containerClassName="py-2 w-full" className="w-full">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() =>
-                  openModal(
-                    {
-                      title: `Certifications (${EDUCATION_ACHIEVEMENTS.certifications.length})`,
-                      subtitle: "BNSP, Microsoft, Anthropic, Google, Dicoding & MySkill",
-                      impact: "11 Verified Credentials",
-                      description:
-                        "Daftar lengkap sertifikasi kompetensi dan pelatihan profesional di bidang SQL, Data, CRM, Project Management, AI Fluency, UI/UX Design, dan Cloud.",
-                      highlights: EDUCATION_ACHIEVEMENTS.certifications,
-                      tools: [
-                        "BNSP",
-                        "Microsoft",
-                        "Anthropic",
-                        "Google",
-                        "Alibaba Cloud",
-                        "Dicoding",
-                        "MySkill",
-                      ],
-                    },
-                    "certifications"
-                  )
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.currentTarget.click();
-                  }
-                }}
-                className="w-full cursor-pointer text-left"
-              >
-                <CardBody className="bg-neutral-50 dark:bg-neutral-900 relative group/card hover:shadow-2xl hover:shadow-orange-500/15 dark:border-neutral-800 border-neutral-200 w-full h-full min-h-[300px] rounded-3xl p-6 sm:p-7 border flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <CardItem
-                        translateZ="40"
-                        className="w-11 h-11 rounded-2xl bg-orange-50 dark:bg-orange-950/60 flex items-center justify-center text-orange-600 dark:text-orange-400"
-                      >
-                        <ShieldCheck className="w-5 h-5" />
-                      </CardItem>
-                      <CardItem
-                        translateZ="40"
-                        className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-orange-500 to-neutral-900 text-white"
-                      >
-                        {EDUCATION_ACHIEVEMENTS.certifications.length} Total
-                      </CardItem>
-                    </div>
-                    <CardItem
-                      translateZ="55"
-                      className="mt-4 text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white group-hover/card:text-orange-600 dark:group-hover/card:text-orange-400 transition-colors"
-                    >
-                      Certifications &amp; Licenses
-                    </CardItem>
-                    <CardItem translateZ="50" className="mt-3 flex flex-wrap gap-1.5 w-full">
-                      {EDUCATION_ACHIEVEMENTS.certifications.slice(0, 5).map((cert) => (
-                        <span
-                          key={cert}
-                          className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300"
-                        >
-                          {cert}
-                        </span>
-                      ))}
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-600 dark:text-orange-400">
-                        +{EDUCATION_ACHIEVEMENTS.certifications.length - 5} more
-                      </span>
-                    </CardItem>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between">
-                    <CardItem
-                      translateZ={25}
-                      className="text-xs text-neutral-500 dark:text-neutral-400"
-                    >
-                      BNSP · Microsoft · Google · AI
-                    </CardItem>
-                    <CardItem
-                      translateZ={30}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-neutral-950 dark:bg-orange-500 text-white dark:text-neutral-950 text-xs font-bold"
-                    >
-                      <span>View All</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </CardItem>
-                  </div>
-                </CardBody>
-              </div>
-            </CardContainer>
           </div>
+        </div>
+
+        {/* Honors, Awards & Volunteer (Scroll Focus List) */}
+        <div className="max-w-6xl mx-auto mt-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-950/60 flex items-center justify-center text-orange-600 dark:text-orange-400">
+                <Award className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white">
+                  Honors, Awards &amp; Volunteer
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+                  {isID
+                    ? "Scroll daftar atau gunakan tombol panah keyboard untuk melihat detail prestasi & pengabdian."
+                    : "Scroll the wheel or use arrow keys to focus each milestone and inspect highlights."}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="h-[520px] w-full rounded-[28px] bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
+            }
+          >
+            <ScrollFocusList
+              darkMode={darkMode}
+              ariaLabel={isID ? "Riwayat Prestasi dan Volunteer" : "Honors and Volunteer History"}
+              items={[
+                {
+                  id: "bi-best-awardee",
+                  keyLabel: "2026",
+                  title: "BI Best Awardee",
+                  subtitle: "East Java Chapter",
+                  eyebrow: "Bank Indonesia · East Java Region",
+                  detailTitle: "Best Awardee Bank Indonesia Scholarship",
+                  notes: [
+                    "Selected as Best Awardee across East Java representing the UPNVJT chapter.",
+                    "Two-period Bank Indonesia Scholarship recipient (2024/2025 & 2025/2026).",
+                    "Facilitated QRIS Jelajah Indonesia, FESyar 2025, and Pekan QRIS Nasional 2026.",
+                  ],
+                },
+                {
+                  id: "bi-best-paper",
+                  keyLabel: "2025",
+                  title: "Best Paper",
+                  subtitle: "East Java Forum",
+                  eyebrow: "Bank Indonesia · Youth Economic Leadership",
+                  detailTitle: "Best Paper Region East Java",
+                  notes: [
+                    "Awarded Best Paper Region East Java in the Youth Economic Leadership Program.",
+                    "Recognized for data-backed policy analysis and structured economic research writing.",
+                    "Presented analytical findings before Bank Indonesia East Java evaluators.",
+                  ],
+                },
+                {
+                  id: "bangkit-distinction",
+                  keyLabel: "Top",
+                  title: "Bangkit Distinction",
+                  subtitle: "Google · GoTo · Traveloka",
+                  eyebrow: "Bangkit Academy 2024 Batch 2 · Top Graduate",
+                  detailTitle: "Top Graduate (Distinction)",
+                  notes: [
+                    "Graduated with Distinction across 470+ hours of Mobile & Machine Learning training.",
+                    "Completed 300+ hours of intensive Kotlin & Android Studio development with 100% on-time delivery.",
+                    "Built TaniCare smart agriculture capstone integrating TensorFlow model & Flask REST API.",
+                  ],
+                },
+                {
+                  id: "genbi-2x",
+                  keyLabel: "2x BI",
+                  title: "BI Scholarship",
+                  subtitle: "2024/25 & 2025/26",
+                  eyebrow: "Generasi Baru Indonesia · UPNVJT",
+                  detailTitle: "Two-Period Scholarship Awardee",
+                  notes: [
+                    "Maintained Bank Indonesia Scholarship merit criteria across two consecutive periods.",
+                    "Contributed to GenBI campus and regional financial literacy programs.",
+                    "Balanced 3.95/4.00 Informatics GPA alongside national internship & freelance analytics.",
+                  ],
+                },
+                {
+                  id: "academic-excellence",
+                  keyLabel: "3.95",
+                  title: "Academic Honors",
+                  subtitle: "Informatics · UPNVJT",
+                  eyebrow: "UPN Veteran Jawa Timur · Research & Audit",
+                  detailTitle: "3.95 / 4.00 GPA & Peer-Reviewed Work",
+                  notes: [
+                    "Undergraduate Thesis reduced East Java food price forecasting MAPE by 37.37% using TCN.",
+                    "Published MPStore NLP Sentiment Analysis (90% accuracy, 0.92 precision) in JIP Journal.",
+                    "Conducted ISO/IEC 27001:2022 IT Security Audit & FMEA scoring for ILMU E-Learning.",
+                  ],
+                },
+                {
+                  id: "generasi-literasi",
+                  keyLabel: "4 Grp",
+                  title: "Generasi Literasi",
+                  subtitle: "Paragon x Indorelawan",
+                  eyebrow: "Volunteer · Community Facilitator",
+                  detailTitle: "Paragon Novo Club Batch 3 Facilitator",
+                  notes: [
+                    "Facilitated Generasi Literasi community program by Indorelawan x Paragon Novo Club Batch 3.",
+                    "Guided 4 participant groups using data-driven progress tracking frameworks.",
+                    "Supported educational outreach and mentoring sessions from planning to evaluation.",
+                  ],
+                },
+                {
+                  id: "trash-ranger",
+                  keyLabel: "2x Eco",
+                  title: "Trash Ranger ID",
+                  subtitle: "Event & Mapping",
+                  eyebrow: "Volunteer · Environmental Action East Java",
+                  detailTitle: "Event & Mapping Division Staff",
+                  notes: [
+                    "Served as Event & Mapping Division Staff across 2 environmental volunteer programs in East Java.",
+                    "Mapped cleanup zones and field logistics for Trash Ranger Indonesia community actions.",
+                    "Coordinated on-site volunteer routing and impact documentation.",
+                  ],
+                },
+              ]}
+            />
+          </Suspense>
         </div>
 
         {/* Landscape Certifications ArcGallery */}
